@@ -11,6 +11,7 @@ Esta carpeta contiene la matriz persistente que relaciona requisitos, planes, ta
 - Decisiones arquitectónicas: `docs/decisions/`
 - Aprendizaje: `docs/learning/`
 - Matriz: `docs/traceability/`
+- Versión y actualización del framework: `docs/framework-version.md`
 
 Architect y Auditor generan sus resultados en la conversación, pero no los persisten directamente cuando el rol está configurado como solo lectura. Developer debe guardar los documentos aprobados utilizando las plantillas de `.agents/templates/`.
 

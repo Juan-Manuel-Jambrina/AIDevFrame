@@ -10,6 +10,14 @@ Valores recomendados: `Pendiente`, `En progreso`, `Bloqueado`, `Aprobado con obs
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — | — | — | — | — | — | — | Pendiente | — | No existen todavía registros de proyecto. |
 
+## Ejemplo ilustrativo
+
+El siguiente registro es ficticio y muestra cómo relacionar un cambio completo. No representa trabajo real del proyecto.
+
+| Requisito | Fecha requisito | Plan | Fecha plan/aprobación | Tarea | Cambio | Fecha implementación | Pruebas | Fecha pruebas | Evidencia | Fecha evidencia | Auditoría | Fecha auditoría | Estado | Última actualización | Observaciones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REQ-001 | 2026-01-10 | PLAN-001 | 2026-01-10 | TASK-001 | CHANGE-001 | 2026-01-11 | TEST-001 | 2026-01-11 | EVIDENCE-001 | 2026-01-11 | AUDIT-001 | 2026-01-12 | Aprobado | 2026-01-12 | Ejemplo ficticio |
+
 ## Reglas de mantenimiento
 
 - Developer debe actualizar la fila correspondiente antes de entregar una implementación para auditoría.

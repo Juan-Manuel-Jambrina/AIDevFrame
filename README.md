@@ -14,6 +14,7 @@ Su objetivo no es generar código sin control, sino establecer una metodología 
 - Perfiles tecnológicos para Python, HTML y JavaScript.
 - Trazabilidad entre requisitos, planes, cambios, pruebas y auditorías.
 - Integración inicial con Git local y GitHub mediante operaciones manuales aprobadas.
+- Licencia MIT, guía de contribución y política de seguridad.
 
 ## Índice
 
@@ -61,6 +62,12 @@ Su objetivo no es generar código sin control, sino establecer una metodología 
 - [HTML](.agents/profiles/html.md)
 - [JavaScript](.agents/profiles/javascript.md)
 
+### Proyecto
+
+- [LICENSE](LICENSE)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [SECURITY.md](SECURITY.md)
+
 ### Trazabilidad
 
 - [Guía de trazabilidad](docs/traceability/README.md)
@@ -97,6 +104,10 @@ Las plantillas disponibles son:
 - [Plan](.agents/templates/plan.md)
 - [Implementation report](.agents/templates/implementation-report.md)
 - [Audit report](.agents/templates/audit-report.md)
+- [ADR](.agents/templates/adr.md)
+- [Project README](.agents/templates/project-readme.md)
+
+La plantilla de versión y actualización del framework está en [framework-version.md](docs/framework-version.md).
 
 Para cambios menores puede utilizarse una entrada simplificada en la matriz.
 

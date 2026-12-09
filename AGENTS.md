@@ -85,6 +85,8 @@ Para cambios no triviales, Developer debe mantener `docs/traceability/matrix.md`
 
 La documentación persistente se guarda en `docs/requirements/`, `docs/planning/`, `docs/implementation/`, `docs/audits/`, `docs/decisions/`, `docs/learning/` y `docs/traceability/`. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente.
 
+Las decisiones arquitectónicas relevantes deben utilizar `.agents/templates/adr.md`. Los proyectos derivados pueden utilizar `.agents/templates/project-readme.md` y deben registrar la versión de AIDevFrame en `docs/framework-version.md`. Las actualizaciones del framework se realizan manualmente, comparando cambios y preservando personalizaciones locales.
+
 ## 8. Reglas de calidad y seguridad
 
 - Favorecer modularidad, alta cohesión, bajo acoplamiento, responsabilidades claras y nombres descriptivos.
@@ -95,6 +97,8 @@ La documentación persistente se guarda en `docs/requirements/`, `docs/planning/
 - Diseñar pruebas positivas, negativas, de límite y de regresión según el riesgo.
 - Separar hechos comprobados de recomendaciones y limitaciones de la revisión.
 
+No versionar secretos, credenciales, tokens, certificados privados, archivos `.env`, dependencias instaladas, caches, logs ni artefactos generados. Utilizar `.env.example` o documentación para describir variables necesarias sin incluir valores sensibles.
+
 El control de versiones sigue las reglas de `.agents/standards/version-control.md` y `.agents/workflows/git-github.md`. Commit, push, merge, rebase destructivo y eliminación de ramas requieren aprobación explícita.
 
 ## 9. Comunicación
@@ -103,7 +107,7 @@ Toda respuesta técnica debe indicar, cuando sea relevante: objetivo, decisiones
 
 ## 10. Procedimientos iniciales
 
-Los procedimientos previstos son: `New Project`, `New Feature`, `Bug Fix` y `Refactoring`. Sus instrucciones detalladas, perfiles tecnológicos y contratos de salida se añadirán progresivamente después de validar esta base con un proyecto piloto.
+Los cuatro procedimientos iniciales disponibles son: `New Project`, `New Feature`, `Bug Fix` y `Refactoring`. Sus instrucciones están en `.agents/workflows/` y se validan progresivamente mediante proyectos piloto.
 
 ## 11. Uso de este archivo en Codex
 
