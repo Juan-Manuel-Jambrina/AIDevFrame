@@ -24,26 +24,11 @@ La invocación de una skill reduce la repetición de instrucciones, pero no crea
 
 La invocación explícita es obligatoria para cambiar de fase. La aprobación de un plan no activa Developer automáticamente y la finalización de una implementación no activa Auditor automáticamente.
 
-## Transferencia entre conversaciones
+## Persistencia del plan
 
-Las skills no comparten automáticamente el historial de conversaciones. El plan debe transferirse de una de estas dos maneras:
+El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente `$developer`. Developer debe guardar el plan aprobado en `docs/planning/` utilizando `.agents/templates/plan.md` antes de modificar código.
 
-### Modo aislado
-
-1. Architect genera el plan.
-2. El usuario revisa y aprueba el plan.
-3. El usuario copia el contenido aprobado en una nueva conversación con `$developer`.
-4. Si se desea persistencia, Developer guarda el plan usando `.agents/templates/plan-handoff.md` en una ubicación de documentación aprobada.
-
-### Modo continuo
-
-1. Architect genera el plan.
-2. El usuario lo aprueba.
-3. En la misma conversación se invoca `$developer` y se indica que debe implementar el plan anterior.
-
-El modo continuo es más cómodo, pero comparte el historial y ofrece una separación de roles menos estricta. El modo aislado es preferible para cambios importantes o sensibles.
-
-No debe suponerse que invocar una skill en una conversación nueva transmite el resultado de otra conversación.
+No debe suponerse que una conversación nueva transmite automáticamente el contexto de otra.
 
 ## Ciclo normal
 

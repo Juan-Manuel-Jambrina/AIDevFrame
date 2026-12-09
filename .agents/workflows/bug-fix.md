@@ -32,11 +32,11 @@ Invocar `$architect` y solicitar:
 
 Architect no modifica archivos ni ejecuta comandos.
 
-## Fase 2 — Aprobación y handoff
+## Fase 2 — Aprobación y persistencia
 
 El usuario revisa el diagnóstico y el plan. Puede aprobarlo, pedir más investigación, solicitar alternativas o rechazarlo.
 
-Cuando se utilice una conversación nueva, transferir el plan aprobado mediante `.agents/templates/plan-handoff.md`.
+Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar.
 
 No implementar una corrección basada únicamente en una hipótesis no identificada como tal.
 

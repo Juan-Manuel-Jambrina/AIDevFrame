@@ -1,5 +1,20 @@
 # AIDevFrame
 
+AIDevFrame es un framework reutilizable de ingeniería de software asistida por agentes. Organiza el desarrollo completo en ciclos incrementales, trazables y controlados, desde el análisis de necesidades hasta la implementación, las pruebas, la auditoría y el aprendizaje.
+
+Su objetivo no es generar código sin control, sino establecer una metodología reutilizable para trabajar con Codex en proyectos nuevos y existentes.
+
+## Qué proporciona
+
+- Tres roles especializados: Architect, Developer y Auditor & Mentor.
+- Skills invocables desde Codex.
+- Workflows para proyectos nuevos, funcionalidades, errores y refactorizaciones.
+- Contratos de comunicación entre fases.
+- Estándares generales de arquitectura, desarrollo, testing, seguridad, documentación y Git.
+- Perfiles tecnológicos para Python, HTML y JavaScript.
+- Trazabilidad entre requisitos, planes, cambios, pruebas y auditorías.
+- Integración inicial con Git local y GitHub mediante operaciones manuales aprobadas.
+
 ## Índice
 
 ### Roles
@@ -7,6 +22,12 @@
 - [Architect](.agents/roles/architect.md)
 - [Developer](.agents/roles/developer.md)
 - [Auditor & Mentor](.agents/roles/auditor-mentor.md)
+
+### Skills
+
+- [Architect skill](.agents/skills/architect/SKILL.md)
+- [Developer skill](.agents/skills/developer/SKILL.md)
+- [Auditor & Mentor skill](.agents/skills/auditor-mentor/SKILL.md)
 
 ### Workflows
 
@@ -40,105 +61,287 @@
 - [HTML](.agents/profiles/html.md)
 - [JavaScript](.agents/profiles/javascript.md)
 
-AIDevFrame es un marco reutilizable de ingeniería de software asistida por agentes. Organiza el desarrollo en ciclos incrementales, trazables y controlados, desde el análisis de requisitos hasta la implementación, las pruebas, la auditoría y el aprendizaje.
+### Trazabilidad
 
-## Roles
+- [Guía de trazabilidad](docs/traceability/README.md)
+- [Matriz de trazabilidad](docs/traceability/matrix.md)
 
-El framework utiliza tres roles seleccionados manualmente:
+### Documentación persistente
 
-- **Architect Agent:** analiza requisitos, arquitectura, alternativas, riesgos y planificación.
-- **Developer Agent:** implementa el trabajo aprobado, ejecuta verificaciones y documenta evidencias.
-- **Auditor & Mentor Agent:** revisa directamente el resultado, detecta problemas y explica los conceptos relevantes.
+Los documentos de trabajo se guardan en `docs/` después de la aprobación correspondiente:
 
-Las instrucciones completas están en:
+```text
+docs/
+├── requirements/     Requisitos aprobados
+├── planning/         Planes de Architect aprobados
+├── implementation/   Informes de Developer
+├── audits/           Informes de Auditor & Mentor
+├── decisions/        ADR y decisiones relevantes
+├── learning/         Conceptos y lecciones aprendidas
+└── traceability/     Matriz y guía de trazabilidad
+```
 
-- [Architect](.agents/roles/architect.md)
-- [Developer](.agents/roles/developer.md)
-- [Auditor & Mentor](.agents/roles/auditor-mentor.md)
+Procedimiento:
 
-## Inicio rápido
+1. Architect prepara el plan o análisis en la conversación.
+2. El usuario aprueba el contenido.
+3. Developer persiste el plan en `docs/planning/` y, si procede, el requisito en `docs/requirements/`.
+4. Developer implementa y guarda su informe en `docs/implementation/`.
+5. Auditor revisa el cambio y produce su informe.
+6. Auditor genera el informe y Developer lo persiste en `docs/audits/` después de que el usuario revise el resultado de la auditoría.
+7. Developer actualiza `docs/traceability/matrix.md`.
 
-En una conversación de Codex, activa la skill correspondiente:
+Las plantillas disponibles son:
+
+- [Requirement](.agents/templates/requirement.md)
+- [Plan](.agents/templates/plan.md)
+- [Implementation report](.agents/templates/implementation-report.md)
+- [Audit report](.agents/templates/audit-report.md)
+
+Para cambios menores puede utilizarse una entrada simplificada en la matriz.
+
+## Cómo utilizar AIDevFrame en un proyecto nuevo
+
+### Opción recomendada: repositorio plantilla de GitHub
+
+Si `AIDevFrame` está configurado como repositorio plantilla:
+
+1. Abrir el repositorio en GitHub.
+2. Seleccionar **Use this template**.
+3. Elegir **Create a new repository**.
+4. Crear el repositorio del nuevo proyecto.
+5. Clonarlo localmente.
+6. Abrirlo en VS Code.
+
+El proyecto heredará `AGENTS.md` y `.agents/`, pero tendrá su propio historial Git y remoto.
+
+### Copia manual
+
+Si no se utiliza una plantilla, copiar al nuevo proyecto:
+
+```text
+AGENTS.md
+.agents/
+```
+
+No copiar la carpeta `.git` de AIDevFrame.
+
+El nuevo proyecto debe conservar su propio `README.md`, adaptado a su producto y tecnología.
+
+## Inicio de un proyecto nuevo
+
+Desde la raíz del nuevo repositorio:
+
+1. Abrir el proyecto en VS Code con la extensión de Codex.
+2. Comprobar que `AGENTS.md` está en la raíz.
+3. Comprobar las skills disponibles con `/skills`.
+4. Invocar explícitamente Architect:
 
 ```text
 $architect
 ```
 
+5. Solicitar el workflow `New Project`:
+
+```text
+Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requisitos, tecnología, arquitectura, estructura inicial, pruebas y primer incremento. No modifiques archivos.
+```
+
+6. Revisar y aprobar el plan.
+7. Invocar explícitamente Developer:
+
 ```text
 $developer
 ```
+
+8. Proporcionar el plan aprobado y autorizar únicamente el alcance acordado.
+9. Invocar explícitamente Auditor:
 
 ```text
 $auditor-mentor
 ```
 
-Las skills reducen la repetición de instrucciones, pero no crean permisos técnicos independientes ni transfieren automáticamente el historial entre conversaciones.
+10. Revisar el resultado de la auditoría antes de continuar.
 
-## Flujo recomendado
+## Flujo normal de trabajo
 
-1. Architect analiza la necesidad y prepara un plan.
-2. El usuario revisa y aprueba el plan.
-3. El usuario invoca explícitamente `$developer`.
-4. Developer implementa únicamente el alcance aprobado.
-5. Developer ejecuta las pruebas adecuadas y entrega evidencias.
-6. El usuario invoca explícitamente `$auditor-mentor`.
-7. Auditor & Mentor revisa directamente el código y los resultados.
-8. El usuario aprueba el resultado o solicita correcciones.
+```text
+Architect
+   ↓
+Plan
+   ↓
+Aprobación humana
+   ↓
+Developer
+   ↓
+Implementación y pruebas
+   ↓
+Auditor & Mentor
+   ↓
+Aprobación o correcciones
+```
 
-La aprobación del plan no activa Developer automáticamente y la finalización de Developer no activa Auditor automáticamente.
+La transición entre roles siempre debe ser explícita:
 
-El procedimiento completo está en [basic-cycle.md](.agents/workflows/basic-cycle.md).
+- Aprobar un plan no activa Developer automáticamente.
+- Terminar una implementación no activa Auditor automáticamente.
+- Una corrección requiere volver a invocar Developer.
 
-## Transferencia del plan
+## Invocación de roles
 
-Cuando se utilizan conversaciones separadas, el plan aprobado debe copiarse en la conversación de Developer. Puede utilizarse la plantilla [plan-handoff.md](.agents/templates/plan-handoff.md).
+### Architect
 
-También puede utilizarse el modo continuo: invocar `$developer` en la misma conversación después de aprobar el plan de Architect. Este modo es más cómodo, pero comparte el historial y ofrece una separación de roles menos estricta.
+```text
+$architect
+```
 
-## Workflow disponible
+Utilizar para análisis, requisitos, arquitectura, alternativas, riesgos, planificación y criterios de aceptación.
 
-El primer procedimiento implementado es [New Feature](.agents/workflows/new-feature.md), destinado a incorporar una funcionalidad pequeña a una aplicación existente.
+Architect no debe modificar archivos ni ejecutar comandos.
 
-## Workflows y perfiles
+### Developer
 
-Los workflows disponibles son:
+```text
+$developer
+```
 
-- [New Project](.agents/workflows/new-project.md)
-- [New Feature](.agents/workflows/new-feature.md)
-- [Bug Fix](.agents/workflows/bug-fix.md)
-- [Refactoring](.agents/workflows/refactoring.md)
+Utilizar después de aprobar un plan para implementar, probar, corregir, refactorizar o documentar cambios aprobados.
 
-Los perfiles tecnológicos iniciales son:
+Developer es el único rol del framework autorizado para modificar archivos y ejecutar comandos, aunque la sesión de Codex puede no aislar técnicamente los permisos por rol.
 
-- [Python](.agents/profiles/python.md)
-- [HTML](.agents/profiles/html.md)
-- [JavaScript](.agents/profiles/javascript.md)
+### Auditor & Mentor
 
-Los workflows describen el procedimiento y los perfiles adaptan las decisiones al ecosistema técnico. No se debe aplicar un perfil si la tecnología no corresponde al proyecto.
+```text
+$auditor-mentor
+```
 
-## Contratos
+Utilizar para revisar directamente código, cambios, documentación, pruebas y evidencias.
 
-Los contratos de comunicación están en [.agents/contracts](.agents/contracts/README.md). Definen las entradas y salidas mínimas de Architect, Developer y Auditor & Mentor, así como los estados del ciclo.
+Auditor no debe modificar archivos ni ejecutar comandos.
 
-## Reglas persistentes
+## Transferencia de información
 
-[AGENTS.md](AGENTS.md) contiene las reglas generales del framework: alcance de cada rol, quality gates, trazabilidad, seguridad, comunicación y limitaciones conocidas.
+El flujo previsto utiliza una misma conversación. Architect prepara el plan, el usuario lo revisa y aprueba, y después invoca explícitamente `$developer`. Developer persiste el plan aprobado utilizando [plan.md](.agents/templates/plan.md) en `docs/planning/` antes de implementar.
 
-## Permisos y limitaciones
+No existe transferencia automática entre conversaciones. Si se abre otra conversación excepcionalmente, el plan debe copiarse manualmente o leerse desde `docs/planning/`.
 
-Architect y Auditor & Mentor son roles procedimentales de solo lectura. Developer es el único rol autorizado por el framework para modificar archivos y ejecutar comandos.
+## Workflows disponibles
 
-La extensión de Codex puede no ofrecer aislamiento técnico independiente por rol. Por ello:
+- **New Project:** descubrimiento, tecnología, arquitectura, estructura inicial, configuración y primer incremento.
+- **New Feature:** incorporación incremental de una funcionalidad a un proyecto existente.
+- **Bug Fix:** diagnóstico, causa raíz, reproducción, corrección y regresión.
+- **Refactoring:** mejora estructural sin cambiar el comportamiento esperado.
+- **Git y GitHub:** ramas, revisión de cambios, commits y push manual.
 
-- Mantén el modo de aprobación en **Solicitar aprobación**.
-- Usa conversaciones separadas para tareas importantes.
-- Rechaza operaciones de escritura iniciadas desde Architect o Auditor.
-- No consideres el texto del agente como evidencia suficiente de que una acción se ejecutó.
+Seleccionar siempre el workflow que corresponda al tipo real de trabajo.
+
+## Perfiles tecnológicos
+
+Los perfiles adaptan los estándares al ecosistema técnico:
+
+- **Python:** convenciones, entornos, testing, linting, tipos, dependencias y seguridad.
+- **HTML:** semántica, accesibilidad, validación, testing y seguridad del marcado.
+- **JavaScript:** runtime, módulos, dependencias, testing, linting, asincronía y seguridad.
+
+No aplicar un perfil a una tecnología distinta. No añadir frameworks, dependencias o herramientas por defecto.
+
+## Git y GitHub
+
+AIDevFrame utiliza Git local y sincronización manual con GitHub.
+
+Flujo recomendado:
+
+```text
+Plan aprobado
+→ rama de tarea
+→ implementación
+→ pruebas
+→ revisión del diff
+→ auditoría
+→ commit aprobado
+→ push aprobado
+```
+
+Reglas principales:
+
+- Trabajar en ramas de tarea.
+- Revisar el diff antes del commit.
+- Relacionar el commit con una tarea o requisito.
+- No incluir secretos ni archivos generados.
+- Commit y push requieren aprobación explícita.
+- No realizar merge, force push, rebase destructivo ni eliminar ramas sin autorización independiente.
+
+Más información en [version-control.md](.agents/standards/version-control.md) y [git-github.md](.agents/workflows/git-github.md).
 
 ## Trazabilidad
 
-Cada incremento debe conservar, cuando sea aplicable, la relación:
+Cada incremento debe conservar, cuando sea aplicable:
 
-`Requisito → Plan aprobado → Tarea → Cambio → Prueba → Evidencia → Auditoría`
+```text
+Requisito → Plan aprobado → Tarea → Cambio → Prueba → Evidencia → Auditoría
+```
 
-El desarrollo es incremental. Los cuatro workflows iniciales están disponibles y deben validarse progresivamente mediante proyectos piloto.
+Registrar también decisiones arquitectónicas, riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas.
+
+### Matriz de trazabilidad
+
+La matriz persistente se encuentra en [docs/traceability/matrix.md](docs/traceability/matrix.md) y su guía de uso en [docs/traceability/README.md](docs/traceability/README.md).
+
+Para cambios no triviales, utilizar identificadores relacionados:
+
+```text
+REQ-001       Requisito
+PLAN-001      Plan aprobado
+TASK-001      Tarea
+CHANGE-001    Cambio implementado
+TEST-001      Prueba
+EVIDENCE-001  Evidencia
+AUDIT-001     Auditoría
+```
+
+El flujo de mantenimiento es:
+
+1. Architect propone los identificadores y relaciones iniciales.
+2. El usuario aprueba el plan.
+3. Developer actualiza `docs/traceability/matrix.md` durante la implementación.
+4. Auditor verifica que las relaciones y evidencias sean coherentes.
+5. El usuario aprueba el resultado o acepta las excepciones.
+
+La matriz es semiautomática: los agentes pueden mantenerla, pero las decisiones, aprobaciones y aceptación de riesgos siguen requiriendo intervención humana. Para cambios menores puede indicarse: `Trazabilidad simplificada: cambio menor sin impacto funcional.`
+
+## Permisos y limitaciones
+
+Las restricciones de Architect y Auditor son reglas procedimentales. Codex puede no ofrecer aislamiento técnico independiente por rol.
+
+Por ello:
+
+- Mantener el modo de aprobación en **Solicitar aprobación**.
+- Usar conversaciones separadas para tareas importantes.
+- Rechazar operaciones de escritura iniciadas desde Architect o Auditor.
+- Revisar manualmente las operaciones sensibles.
+- No considerar el texto del agente como evidencia suficiente de que una acción se ejecutó.
+
+La coordinación entre roles es manual en esta versión. No existe un coordinador automático obligatorio.
+
+## Buenas prácticas
+
+- Mantener cambios pequeños y revisables.
+- Evitar sobreingeniería.
+- No mezclar funcionalidades, correcciones y refactorizaciones no relacionadas.
+- Distinguir hechos verificados, supuestos, recomendaciones y limitaciones.
+- Probar según el riesgo, no solo según la cobertura.
+- Detenerse ante cambios arquitectónicos o ampliaciones de alcance no aprobadas.
+
+## Estado actual
+
+La primera versión del framework incluye:
+
+- `AGENTS.md`.
+- Tres roles y tres skills.
+- Cuatro workflows iniciales.
+- Contratos de comunicación.
+- Estándares generales.
+- Perfiles Python, HTML y JavaScript.
+- Integración básica con Git y GitHub.
+
+La siguiente evolución debe validarse con proyectos piloto reales antes de añadir más perfiles, automatización o integraciones.

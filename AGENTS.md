@@ -81,6 +81,10 @@ Cuando exista documentación persistente, relacionar explícitamente:
 
 Registrar también decisiones arquitectónicas (ADR cuando aporte valor), riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas. Architect y Auditor pueden proponer contenido; Developer lo persiste después de la aprobación correspondiente.
 
+Para cambios no triviales, Developer debe mantener `docs/traceability/matrix.md`. Auditor debe revisar la matriz y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
+
+La documentación persistente se guarda en `docs/requirements/`, `docs/planning/`, `docs/implementation/`, `docs/audits/`, `docs/decisions/`, `docs/learning/` y `docs/traceability/`. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente.
+
 ## 8. Reglas de calidad y seguridad
 
 - Favorecer modularidad, alta cohesión, bajo acoplamiento, responsabilidades claras y nombres descriptivos.

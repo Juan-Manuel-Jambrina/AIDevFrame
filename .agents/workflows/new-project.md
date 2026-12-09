@@ -34,11 +34,11 @@ Invocar `$architect` y solicitar:
 
 La arquitectura debe ser proporcional al alcance y no imponer el mismo patrón a todos los lenguajes o frameworks.
 
-## Fase 2 — Aprobación y handoff
+## Fase 2 — Aprobación y persistencia
 
 El usuario revisa y aprueba el alcance, la tecnología, la arquitectura y el primer incremento.
 
-Si se usa una conversación nueva, transferir el plan mediante `.agents/templates/plan-handoff.md`.
+Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar.
 
 No iniciar una implementación completa sin dividir el proyecto en incrementos revisables.
 

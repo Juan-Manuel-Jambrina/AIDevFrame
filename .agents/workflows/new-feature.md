@@ -31,11 +31,11 @@ Invocar `$architect` y solicitar:
 
 Architect no implementa ni persiste cambios.
 
-## Fase 2 — Aprobación y handoff
+## Fase 2 — Aprobación y persistencia
 
 El usuario revisa el plan y lo aprueba, modifica o rechaza.
 
-Para una conversación nueva, copiar el plan aprobado usando la estructura de `.agents/templates/plan-handoff.md`. No iniciar Developer con un plan ambiguo o no aprobado.
+El flujo normal utiliza la misma conversación. Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar. No iniciar Developer con un plan ambiguo o no aprobado.
 
 ## Fase 3 — Implementación con Developer
 

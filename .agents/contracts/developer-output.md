@@ -27,4 +27,11 @@
 - Trabajo pendiente:
 - Riesgos residuales:
 
+## Trazabilidad
+
+- IDs creados o actualizados:
+- Filas actualizadas en `docs/traceability/matrix.md`:
+- Relaciones no verificadas:
+- Excepciones aceptadas:
+
 Developer debe distinguir entre acciones realizadas, acciones no realizadas y recomendaciones.

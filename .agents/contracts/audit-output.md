@@ -33,6 +33,16 @@ Para cada incidencia indicar:
 - Conceptos relevantes:
 - Lecciones aprendidas:
 
+## Verificación de trazabilidad
+
+- Matriz revisada:
+- Requisitos sin plan:
+- Tareas sin cambio:
+- Cambios sin pruebas:
+- Pruebas sin evidencia:
+- Elementos sin auditoría:
+- Relaciones incorrectas o no verificables:
+
 ## Decisión
 
 Indicar si el resultado queda aprobado, aprobado con observaciones o bloqueado, y qué debe ocurrir a continuación.
