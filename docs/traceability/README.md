@@ -57,4 +57,6 @@ AUDIT-001     Auditoría
 
 La matriz no sustituye al código, las pruebas, los commits ni los informes. Registra sus relaciones y apunta a las evidencias disponibles.
 
+Las fechas deben registrar cuándo ocurrió realmente cada evento: creación o aprobación del requisito y plan, implementación, ejecución de pruebas, generación de evidencias, auditoría y decisión final. Usar `YYYY-MM-DD` o `YYYY-MM-DDThh:mm:ssZ`.
+
 Si una relación no puede comprobarse, debe marcarse como pendiente o no verificada.

@@ -3,6 +3,9 @@
 ## Resultado
 
 - Estado: `APPROVED_WITHOUT_BLOCKERS` o `CHANGES_REQUESTED`.
+- Fecha de inicio de auditoría:
+- Fecha de finalización de auditoría:
+- Fecha de decisión:
 - Alcance revisado:
 - Evidencias revisadas:
 
@@ -42,6 +45,7 @@ Para cada incidencia indicar:
 - Pruebas sin evidencia:
 - Elementos sin auditoría:
 - Relaciones incorrectas o no verificables:
+- Fecha de revisión de la matriz:
 
 ## Decisión
 

@@ -6,14 +6,16 @@ Valores recomendados: `Pendiente`, `En progreso`, `Bloqueado`, `Aprobado con obs
 
 ## Registros
 
-| Requisito | Plan | Tarea | Cambio | Archivos | Pruebas | Evidencia | Auditoría | Estado | Observaciones |
-|---|---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | Pendiente | No existen todavía registros de proyecto. |
+| Requisito | Fecha requisito | Plan | Fecha plan/aprobación | Tarea | Cambio | Fecha implementación | Pruebas | Fecha pruebas | Evidencia | Fecha evidencia | Auditoría | Fecha auditoría | Estado | Última actualización | Observaciones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — | — | — | — | — | — | Pendiente | — | No existen todavía registros de proyecto. |
 
 ## Reglas de mantenimiento
 
 - Developer debe actualizar la fila correspondiente antes de entregar una implementación para auditoría.
 - Auditor debe comprobar que los enlaces y referencias corresponden a evidencias reales.
+- Registrar las fechas en formato ISO `YYYY-MM-DD` o `YYYY-MM-DDThh:mm:ssZ` cuando se necesite precisión horaria.
+- Registrar la fecha real de creación, ejecución, revisión o aprobación; no una fecha planificada.
 - No marcar un elemento como aprobado sin evidencia suficiente.
 - Mantener visibles las limitaciones, excepciones y trabajo pendiente.
 - No borrar registros históricos; corregirlos mediante una observación o un nuevo registro.

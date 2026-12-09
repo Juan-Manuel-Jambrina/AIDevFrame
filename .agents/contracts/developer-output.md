@@ -3,6 +3,9 @@
 ## Estado
 
 - Estado: `READY_FOR_AUDIT`.
+- Fecha de inicio:
+- Fecha de finalización:
+- Última actualización:
 - Objetivo implementado:
 - Plan o requisitos relacionados:
 
@@ -19,6 +22,7 @@
 - Pruebas ejecutadas:
 - Resultados:
 - Pruebas no ejecutadas y motivo:
+- Fecha de ejecución de las pruebas:
 
 ## Problemas y limitaciones
 
@@ -33,5 +37,6 @@
 - Filas actualizadas en `docs/traceability/matrix.md`:
 - Relaciones no verificadas:
 - Excepciones aceptadas:
+- Fecha de actualización de la matriz:
 
 Developer debe distinguir entre acciones realizadas, acciones no realizadas y recomendaciones.
