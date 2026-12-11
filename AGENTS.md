@@ -6,6 +6,8 @@ AIDevFrame es un marco reutilizable de ingeniería de software asistida por agen
 
 Estas instrucciones son reglas de trabajo del repositorio. No constituyen una configuración de agentes ni una frontera de seguridad del entorno.
 
+Al iniciar una sesión, presenta o referencia brevemente la guía **Inicio de una nueva sesión** de `README.md`: repositorio correcto, rol explícito, procedimiento aplicable y transición manual entre Architect, Developer y Auditor & Mentor. No asumas que aprobar un plan cambia automáticamente de rol.
+
 ## 2. Principios
 
 - Priorizar la solución más sencilla que satisfaga los requisitos.

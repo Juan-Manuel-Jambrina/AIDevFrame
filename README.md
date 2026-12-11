@@ -4,6 +4,33 @@ AIDevFrame es un framework reutilizable de ingeniería de software asistida por 
 
 Su objetivo no es generar código sin control, sino establecer una metodología reutilizable para trabajar con Codex en proyectos nuevos y existentes.
 
+## Inicio de una nueva sesión
+
+1. Abre una nueva conversación en la extensión oficial de Codex en VS Code.
+2. Abre el repositorio correcto: `AIDevFrame`.
+3. Invoca explícitamente el rol correspondiente:
+   - **Architect** para analizar y preparar un plan.
+   - **Developer** para implementar un plan aprobado.
+   - **Auditor & Mentor** para revisar cambios y evidencias.
+4. Indica la tarea concreta y el procedimiento: `New Project`, `New Feature`, `Bug Fix` o `Refactoring`.
+
+Ejemplo para una sesión Architect:
+
+> [Architect](.agents/skills/architect/SKILL.md)<br>
+> Quiero añadir [descripción]. Analiza el repositorio y prepara el plan correspondiente como `New Feature`. No modifiques archivos ni ejecutes comandos.
+
+Después de aprobar el plan, abre otra sesión:
+
+> [Developer](.agents/skills/developer/SKILL.md)<br>
+> Implementa únicamente el plan aprobado adjunto.
+
+Finalmente, inicia otra sesión:
+
+> [Auditor & Mentor](.agents/skills/auditor-mentor/SKILL.md)<br>
+> Audita la implementación y sus evidencias. No modifiques archivos ni ejecutes comandos.
+
+La aprobación del plan no cambia automáticamente de rol; debes invocar explícitamente el siguiente rol.
+
 ## Qué proporciona
 
 - Tres roles especializados: Architect, Developer y Auditor & Mentor.
