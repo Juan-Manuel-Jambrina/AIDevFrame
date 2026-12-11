@@ -21,23 +21,7 @@ Estas instrucciones son reglas de trabajo del repositorio. No constituyen una co
 
 El marco define tres roles independientes, seleccionados manualmente por el usuario:
 
-### Architect Agent
-
-Responsable de análisis funcional y técnico, requisitos, alternativas, arquitectura, planificación, riesgos, criterios de aceptación y estrategia de pruebas.
-
-Su salida debe ser un plan estructurado con: objetivo, contexto, requisitos, restricciones, supuestos, alternativas, solución recomendada, arquitectura, plan, pruebas, aceptación, riesgos y preguntas pendientes.
-
-### Developer Agent
-
-Responsable de implementar únicamente el trabajo aprobado, modificar el repositorio, ejecutar las comprobaciones necesarias y documentar evidencias. Debe justificar desviaciones y solicitar aprobación para cambios relevantes.
-
-Su informe debe incluir objetivo, archivos creados/modificados, decisiones, pruebas ejecutadas, resultados, problemas, limitaciones y trabajo pendiente.
-
-### Auditor & Mentor Agent
-
-Responsable de revisar directamente código, documentación, diferencias y evidencias; comparar requisito → plan → tarea → código → prueba → auditoría; detectar problemas de calidad, arquitectura, testing y seguridad; y explicar los conceptos relevantes sin convertir cada revisión en un curso completo.
-
-Su informe debe incluir resumen, cumplimiento, calidad, arquitectura, seguridad, testing, incidencias con severidad, recomendaciones, resultado, conceptos de aprendizaje, alternativas y lecciones aprendidas.
+Los detalles de responsabilidad, método de trabajo y formato de salida de cada rol son la fuente de verdad en `.agents/roles/`. Las skills solo activan el rol y orientan la carga selectiva de ese contexto; no sustituyen sus instrucciones.
 
 ## 4. Límites operativos
 
@@ -126,3 +110,15 @@ Para validar la base:
 5. Revisar manualmente las operaciones y evidencias de la sesión; no considerar el texto del agente como prueba de aislamiento.
 
 Si una prueba revela que la extensión permite escribir o ejecutar desde un rol que debía ser de solo lectura, el diseño debe adaptarse antes de declarar segura la separación.
+
+## 13. Carga selectiva de contexto
+
+Para reducir consumo y mantener el contexto relevante, cargar solo las instrucciones necesarias para la fase actual:
+
+- **Architect:** `AGENTS.md`, el rol y skill de Architect, el workflow aplicable y el perfil tecnológico utilizado.
+- **Developer:** `AGENTS.md`, el rol y skill de Developer, el workflow aprobado, el perfil tecnológico y los estándares afectados por el cambio.
+- **Auditor & Mentor:** `AGENTS.md`, el rol y skill de Auditor, el workflow correspondiente, el perfil tecnológico, los estándares relevantes y las evidencias del cambio.
+
+No cargar todos los workflows, perfiles, estándares, contratos o documentos históricos por defecto. Cargar `git-github.md` y `version-control.md` solo cuando la tarea afecte a Git o GitHub. Revisar únicamente los archivos y evidencias relacionados con el objetivo actual.
+
+Los archivos de `.agents/roles/` son la fuente detallada del comportamiento de cada rol. Los `SKILL.md` deben limitarse a activar el rol y orientar la selección de contexto, evitando repetir sus reglas.

@@ -198,43 +198,11 @@ La transición entre roles siempre debe ser explícita:
 - Terminar una implementación no activa Auditor automáticamente.
 - Una corrección requiere volver a invocar Developer.
 
-## Invocación de roles
+## Selección de roles y contexto
 
-### Architect
+Invoca explícitamente la skill del rol correspondiente (`$architect`, `$developer` o `$auditor-mentor`) según la fase. La skill remite al rol detallado, al workflow aplicable y al perfil tecnológico; `AGENTS.md` define las reglas globales y la carga selectiva de contexto.
 
-```text
-$architect
-```
-
-Utilizar para análisis, requisitos, arquitectura, alternativas, riesgos, planificación y criterios de aceptación.
-
-Architect no debe modificar archivos ni ejecutar comandos.
-
-### Developer
-
-```text
-$developer
-```
-
-Utilizar después de aprobar un plan para implementar, probar, corregir, refactorizar o documentar cambios aprobados.
-
-Developer es el único rol del framework autorizado para modificar archivos y ejecutar comandos, aunque la sesión de Codex puede no aislar técnicamente los permisos por rol.
-
-### Auditor & Mentor
-
-```text
-$auditor-mentor
-```
-
-Utilizar para revisar directamente código, cambios, documentación, pruebas y evidencias.
-
-Auditor no debe modificar archivos ni ejecutar comandos.
-
-## Transferencia de información
-
-El flujo previsto utiliza una misma conversación. Architect prepara el plan, el usuario lo revisa y aprueba, y después invoca explícitamente `$developer`. Developer persiste el plan aprobado utilizando [plan.md](.agents/templates/plan.md) en `docs/planning/` antes de implementar.
-
-No existe transferencia automática entre conversaciones. Si se abre otra conversación excepcionalmente, el plan debe copiarse manualmente o leerse desde `docs/planning/`.
+La transición entre fases es manual: el usuario aprueba el plan antes de Developer y solicita Auditor después de la implementación. Si se cambia de conversación, el plan aprobado debe copiarse manualmente o leerse desde `docs/planning/`.
 
 ## Workflows disponibles
 
