@@ -231,6 +231,19 @@ Invoca explícitamente la skill del rol correspondiente (`$architect`, `$develop
 
 La transición entre fases es manual: el usuario aprueba el plan antes de Developer y solicita Auditor después de la implementación. Si se cambia de conversación, el plan aprobado debe copiarse manualmente o leerse desde `docs/planning/`.
 
+### Duración del rol activo
+
+El rol seleccionado se mantiene durante toda la conversación hasta que el usuario invoque explícitamente otro rol o inicie una nueva conversación con otro rol.
+
+La finalización de una tarea, la entrega de un informe o la aprobación de un plan no desactivan el rol ni cambian automáticamente la fase de trabajo. Por tanto:
+
+- Una conversación Architect sigue siendo Architect después de entregar el plan.
+- Una conversación Developer sigue siendo Developer después de completar la implementación.
+- Una conversación Auditor & Mentor sigue siendo Auditor & Mentor después de emitir la auditoría.
+- Si se solicita una acción incompatible con el rol activo, el agente debe señalarlo y no ejecutarla automáticamente.
+
+El usuario debe invocar explícitamente el rol siguiente para cambiar de fase, incluso si la tarea anterior ya ha terminado.
+
 ## Workflows disponibles
 
 - **New Project:** descubrimiento, tecnología, arquitectura, estructura inicial, configuración y primer incremento.

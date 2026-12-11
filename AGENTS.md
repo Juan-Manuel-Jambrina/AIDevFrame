@@ -49,6 +49,8 @@ No existe coordinación automática obligatoria entre los tres roles en esta pri
 
 No se permite una transición implícita entre roles. Una respuesta de Architect no activa Developer y una implementación no activa Auditor automáticamente.
 
+El rol seleccionado permanece activo durante toda la conversación hasta que el usuario invoque explícitamente otro rol o inicie una nueva conversación con otro rol. La finalización de una tarea, la entrega de un informe o la aprobación de un plan no desactivan el rol ni cambian la fase de trabajo. Si se solicita una acción incompatible con el rol activo, el agente debe señalarlo y no ejecutarla automáticamente.
+
 ## 6. Quality gates
 
 - **Crítica:** bloquea la aprobación.
