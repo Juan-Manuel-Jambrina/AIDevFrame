@@ -39,7 +39,7 @@ La aprobación del plan no cambia automáticamente de rol; debes invocar explíc
 - Contratos de comunicación entre fases.
 - Estándares generales de arquitectura, desarrollo, testing, seguridad, documentación y Git.
 - Perfiles tecnológicos para Python, HTML y JavaScript.
-- Trazabilidad entre requisitos, planes, cambios, pruebas y auditorías.
+- Trazabilidad SDD entre Constitución, Spec, clarificaciones, plan, tareas, tests, cambios, validación, aceptación y auditoría.
 - Integración inicial con Git local y GitHub mediante operaciones manuales aprobadas.
 - Flujo Spec-Driven Development con Constitución, Spec, clarificación, tests-first, validación y decisión de cambio.
 - Licencia MIT, guía de contribución y política de seguridad.
@@ -124,15 +124,19 @@ docs/
 └── traceability/     Matriz y guía de trazabilidad
 ```
 
-Procedimiento:
+Procedimiento para proyectos derivados:
 
-1. Architect prepara el plan o análisis en la conversación.
-2. El usuario aprueba el contenido.
-3. Developer persiste el plan en `docs/planning/` y, si procede, el requisito en `docs/requirements/`.
-4. Developer implementa y guarda su informe en `docs/implementation/`.
-5. Auditor revisa el cambio y produce su informe.
-6. Auditor genera el informe y Developer lo persiste en `docs/audits/` después de que el usuario revise el resultado de la auditoría.
-7. Developer actualiza `docs/traceability/matrix.md`.
+1. Architect prepara una Constitución independiente.
+2. Architect prepara la Spec y la persiste en `docs/requirements/`.
+3. Architect registra y cierra las clarificaciones.
+4. Architect prepara el plan y el usuario lo aprueba.
+5. Developer persiste el plan, define tests o verificaciones primero e implementa las tareas aprobadas.
+6. Developer valida cada criterio de la Spec y entrega sus evidencias.
+7. El usuario realiza la aceptación funcional.
+8. Auditor revisa el cambio, la Spec, la validación y la trazabilidad.
+9. El usuario decide si acepta el cambio y autoriza separadamente las operaciones Git.
+
+La Constitución, la Spec, las clarificaciones y los documentos aprobados se conservan según las convenciones de `docs/`. Las evoluciones internas de AIDevFrame no se registran como filas de proyecto en la matriz, salvo decisión explícita.
 
 Las plantillas disponibles son:
 
@@ -199,7 +203,7 @@ $architect
 Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requisitos, tecnología, arquitectura, estructura inicial, pruebas y primer incremento. No modifiques archivos.
 ```
 
-6. Revisar y aprobar el plan.
+6. Revisar y aprobar Constitución, Spec, clarificaciones y plan.
 7. Invocar explícitamente Developer:
 
 ```text
@@ -228,19 +232,13 @@ Constitución → Spec → Clarificación → Plan → Tareas → Tests-first
 La aceptación funcional, la decisión de cambio y la autorización de operaciones Git son gates independientes.
 
 ```text
-Architect
-   ↓
-Plan
-   ↓
-Aprobación humana
-   ↓
-Developer
-   ↓
-Implementación y pruebas
-   ↓
-Auditor & Mentor
-   ↓
-Aprobación o correcciones
+Architect: Constitución → Spec → Clarificación → Plan
+                              ↓ aprobación humana
+Developer: Tareas → Tests-first → Implementación → Validación
+                              ↓ aceptación funcional
+Auditor: Auditoría
+                              ↓
+Usuario: Decisión de cambio → Git autorizado, si procede
 ```
 
 La transición entre roles siempre debe ser explícita:
@@ -253,7 +251,7 @@ La transición entre roles siempre debe ser explícita:
 
 Invoca explícitamente la skill del rol correspondiente (`$architect`, `$developer` o `$auditor-mentor`) según la fase. La skill remite al rol detallado, al workflow aplicable y al perfil tecnológico; `AGENTS.md` define las reglas globales y la carga selectiva de contexto.
 
-La transición entre fases es manual: el usuario aprueba el plan antes de Developer y solicita Auditor después de la implementación. Si se cambia de conversación, el plan aprobado debe copiarse manualmente o leerse desde `docs/planning/`.
+La transición entre fases es manual: el usuario aprueba Constitución, Spec, clarificaciones y plan antes de Developer; acepta funcionalmente el resultado antes de Auditor; y decide el cambio después de la auditoría. Si se cambia de conversación, los documentos aprobados deben conservarse en `docs/` y el plan debe poder leerse desde `docs/planning/`.
 
 ### Duración del rol activo
 
@@ -320,10 +318,12 @@ Más información en [version-control.md](.agents/standards/version-control.md) 
 
 La matriz documenta los proyectos derivados que utilizan AIDevFrame; las evoluciones internas del framework quedan fuera de esa matriz salvo decisión explícita.
 
-Cada incremento debe conservar, cuando sea aplicable:
+Cada incremento de un proyecto derivado debe conservar, cuando sea aplicable:
 
 ```text
-Requisito → Plan aprobado → Tarea → Cambio → Prueba → Evidencia → Auditoría
+Constitución → Spec → Clarificación → Plan → Tarea → Test
+→ Cambio implementado → Validación → Aceptación funcional
+→ Auditoría → Decisión de cambio → Evidencia Git
 ```
 
 Registrar también decisiones arquitectónicas, riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas.
@@ -332,23 +332,29 @@ Registrar también decisiones arquitectónicas, riesgos, limitaciones, deuda té
 
 La matriz persistente se encuentra en [docs/traceability/matrix.md](docs/traceability/matrix.md) y su guía de uso en [docs/traceability/README.md](docs/traceability/README.md).
 
-Para cambios no triviales, utilizar identificadores relacionados:
+Para cambios no triviales de proyectos derivados, utilizar identificadores relacionados:
 
 ```text
+CONST-001     Constitución
+SPEC-001      Spec
+CLAR-001      Clarificación
 REQ-001       Requisito
 PLAN-001      Plan aprobado
 TASK-001      Tarea
 CHANGE-001    Cambio implementado
 TEST-001      Prueba
 EVIDENCE-001  Evidencia
+VALID-001     Validación
 AUDIT-001     Auditoría
+DECISION-001  Decisión de cambio
+COMMIT-001    Evidencia Git
 ```
 
 El flujo de mantenimiento es:
 
 1. Architect propone los identificadores y relaciones iniciales.
 2. El usuario aprueba el plan.
-3. Developer actualiza `docs/traceability/matrix.md` durante la implementación.
+3. Developer actualiza `docs/traceability/matrix.md` durante la implementación del proyecto derivado.
 4. Auditor verifica que las relaciones y evidencias sean coherentes.
 5. El usuario aprueba el resultado o acepta las excepciones.
 
@@ -388,5 +394,7 @@ La primera versión del framework incluye:
 - Estándares generales.
 - Perfiles Python, HTML y JavaScript.
 - Integración básica con Git y GitHub.
+- Flujo SDD integrado: Constitución, Spec, Clarificación, tests-first, Validación, Aceptación funcional, Auditoría y Decisión de cambio.
+- Plantillas SDD para Constitución, Spec, Clarificación, Validación y Decisión de cambio.
 
-La siguiente evolución debe validarse con proyectos piloto reales antes de añadir más perfiles, automatización o integraciones.
+Esta integración se validó mediante un piloto reversible de un proyecto derivado. Las futuras evoluciones de AIDevFrame deben seguir validándose con proyectos piloto antes de añadir más perfiles, automatización o integraciones.

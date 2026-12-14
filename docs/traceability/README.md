@@ -49,19 +49,25 @@ Para cambios menores sin impacto funcional puede utilizarse:
 Usar identificadores únicos dentro del proyecto:
 
 ```text
+CONST-001     Constitución
+SPEC-001      Spec
+CLAR-001      Clarificación
 REQ-001       Requisito
 PLAN-001      Plan aprobado
 TASK-001      Tarea
 CHANGE-001    Cambio implementado
 TEST-001      Prueba
 EVIDENCE-001  Evidencia
+VALID-001     Validación
 AUDIT-001     Auditoría
+DECISION-001  Decisión de cambio
+COMMIT-001    Evidencia Git
 ```
 
 ## Fuente de verdad
 
 La matriz no sustituye al código, las pruebas, los commits ni los informes. Registra sus relaciones y apunta a las evidencias disponibles.
 
-Las fechas deben registrar cuándo ocurrió realmente cada evento: creación o aprobación del requisito y plan, implementación, ejecución de pruebas, generación de evidencias, auditoría y decisión final. Usar `YYYY-MM-DD` o `YYYY-MM-DDThh:mm:ssZ`.
+Las fechas deben registrar cuándo ocurrió realmente cada evento: creación o aprobación de la Constitución, Spec, clarificaciones, requisito y plan; implementación; ejecución de tests; validación; aceptación; generación de evidencias; auditoría y decisión final. Usar `YYYY-MM-DD` o `YYYY-MM-DDThh:mm:ssZ`.
 
 Si una relación no puede comprobarse, debe marcarse como pendiente o no verificada.
