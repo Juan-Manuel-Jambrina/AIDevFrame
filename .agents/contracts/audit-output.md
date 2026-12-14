@@ -2,12 +2,16 @@
 
 ## Resultado
 
-- Estado: `APPROVED_WITHOUT_BLOCKERS` o `CHANGES_REQUESTED`.
+- Estado: `AUDIT_APPROVED` o `CHANGES_REQUESTED`.
 - Fecha de inicio de auditoría:
 - Fecha de finalización de auditoría:
 - Fecha de decisión:
 - Alcance revisado:
 - Evidencias revisadas:
+- Constitución revisada:
+- Spec revisada:
+- Clarificaciones revisadas:
+- Validación contra la Spec revisada:
 
 ## Cumplimiento
 
@@ -50,3 +54,5 @@ Para cada incidencia indicar:
 ## Decisión
 
 Indicar si el resultado queda aprobado, aprobado con observaciones o bloqueado, y qué debe ocurrir a continuación.
+
+La auditoría no autoriza por sí sola la decisión de cambio ni operaciones Git.

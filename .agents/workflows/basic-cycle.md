@@ -32,13 +32,32 @@ No debe suponerse que una conversación nueva transmite automáticamente el cont
 
 ## Ciclo normal
 
-### Fase 1 — Análisis
+## Flujo SDD obligatorio por tarea
+
+Cada tarea sigue estas fases, con aprobación humana en cada gate importante:
+
+1. **Constitución independiente:** objetivo, alcance, actores, restricciones y definición de terminado.
+2. **Spec persistente:** Markdown estructurado y escenarios `Given / When / Then` para el comportamiento verificable.
+3. **Clarificación:** resolver ambigüedades y registrar decisiones. Estados: `CLARIFIED`, `PARTIALLY_CLARIFIED` o `BLOCKED`.
+4. **Plan:** definir cómo se implementará la Spec, sin redefinirla.
+5. **Tareas:** descomponer el plan; cada tarea debe tener una verificación asociada.
+6. **Tests-first:** definir un test o verificación antes de implementar cada comportamiento nuevo o corregido.
+7. **Implementación:** Developer aplica únicamente el alcance aprobado.
+8. **Validación:** Developer comprueba cada criterio de la Spec y entrega evidencias.
+9. **Aceptación funcional:** el usuario decide si el resultado cumple la Spec.
+10. **Auditoría:** Auditor revisa independientemente cambios, pruebas, evidencias y trazabilidad.
+11. **Decisión de cambio:** el usuario decide si incorpora el resultado al estado oficial.
+12. **Operación Git:** commit, push, merge u otra operación requiere autorización independiente.
+
+La aceptación funcional, la decisión de cambio y la operación Git son decisiones distintas.
+
+### Fase 1 — Constitución, Spec y clarificación
 
 Iniciar una conversación con `$architect` y proporcionar la necesidad concreta.
 
-Architect debe analizar el repositorio, identificar requisitos y entregar un plan. No debe modificar archivos ni ejecutar comandos.
+Architect debe constituir la tarea, redactar la Spec, resolver o registrar las clarificaciones y entregar un plan. No debe modificar archivos ni ejecutar comandos.
 
-### Fase 2 — Aprobación
+### Fase 2 — Aprobación del plan
 
 El usuario revisa el plan y responde con una de estas decisiones:
 
@@ -49,7 +68,7 @@ El usuario revisa el plan y responde con una de estas decisiones:
 
 No iniciar Developer con un plan no aprobado.
 
-### Fase 3 — Implementación
+### Fase 3 — Tests-first e implementación
 
 Después de la aprobación, el usuario debe iniciar o cambiar explícitamente a una conversación con `$developer` y proporcionar:
 
@@ -59,11 +78,15 @@ Después de la aprobación, el usuario debe iniciar o cambiar explícitamente a 
 - restricciones relevantes;
 - información adicional que Architect no haya podido persistir.
 
-Developer debe implementar únicamente el incremento aprobado, ejecutar las verificaciones adecuadas y producir su informe.
+Developer debe definir primero los tests o verificaciones, ejecutar la línea base cuando aplique, implementar únicamente el incremento aprobado, ejecutar las verificaciones adecuadas y producir su informe.
 
 Si el plan no se ha persistido, la copia del plan aprobado en el mensaje de Developer constituye el contexto de entrada de esta fase.
 
-### Fase 4 — Auditoría
+### Fase 4 — Validación y aceptación funcional
+
+Developer debe validar cada criterio de la Spec antes de entregar el resultado a Auditor. El usuario debe aceptar funcionalmente el resultado o rechazarlo.
+
+### Fase 5 — Auditoría
 
 Después del informe de Developer, el usuario debe iniciar o cambiar explícitamente a una conversación con `$auditor-mentor` y proporcionar:
 
@@ -75,9 +98,10 @@ Después del informe de Developer, el usuario debe iniciar o cambiar explícitam
 
 Auditor debe revisar directamente el repositorio y no limitarse al informe de Developer.
 
-### Fase 5 — Resolución
+### Fase 6 — Decisión de cambio y resolución
 
 - Si el resultado es **aprobado**, el usuario decide si continúa con la siguiente tarea.
+- La aceptación funcional no autoriza automáticamente un commit, push, merge u otra operación Git.
 - Si hay observaciones bajas o informativas, pueden registrarse como trabajo pendiente.
 - Si hay incidencias medias, altas o críticas, Developer debe corregir según la decisión del usuario.
 - Para corregirlas, el usuario debe volver a invocar explícitamente `$developer`.
@@ -96,6 +120,8 @@ Cuando el proyecto crezca, guardar mediante Developer los documentos aprobados e
 No crear estos directorios hasta que el proyecto piloto lo justifique.
 
 ## Contrato mínimo entre fases
+
+En proyectos derivados, cada transición conserva la cadena SDD completa: Constitución → Spec → Clarificación → Plan → Tarea → Test → Cambio → Validación → Aceptación → Auditoría. La evolución interna de AIDevFrame no genera filas en la matriz de proyectos derivados.
 
 Cada transición debe conservar esta trazabilidad:
 

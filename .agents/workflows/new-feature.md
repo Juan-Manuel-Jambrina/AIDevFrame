@@ -2,6 +2,10 @@
 
 ## Objetivo
 
+Este workflow aplica el flujo SDD común de `basic-cycle.md`: Constitución independiente, Spec persistente, Clarificación, Plan, Tareas, tests-first, Implementación, Validación, Aceptación funcional, Auditoría, Decisión de cambio y operación Git autorizada por separado.
+
+Aplicación de fases: Architect prepara Constitución, Spec, Clarificación y Plan; Developer ejecuta tests-first, implementación y Validación; el usuario realiza la Aceptación funcional y la Decisión de cambio; Auditor revisa después de la Validación y antes de cerrar el cambio.
+
 Incorporar una funcionalidad nueva a una aplicación existente mediante un incremento pequeño, aprobado, probado y auditado.
 
 ## Entradas necesarias

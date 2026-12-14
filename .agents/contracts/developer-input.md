@@ -11,6 +11,12 @@
 
 <!-- Copiar sin reinterpretar el objetivo. -->
 
+## SDD aprobado
+
+- Constitución:
+- Spec:
+- Estado de clarificación: `CLARIFIED` / `PARTIALLY_CLARIFIED`
+
 ## Alcance
 
 ### Incluido
@@ -38,6 +44,8 @@
 
 ## Pruebas previstas
 
--
+- Test o verificación previa por tarea:
+- Regresión:
+- Excepciones justificadas:
 
 Developer debe detenerse ante cambios arquitectónicos, ampliaciones de alcance o dependencias no aprobadas.

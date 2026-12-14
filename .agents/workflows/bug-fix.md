@@ -2,6 +2,10 @@
 
 ## Objetivo
 
+Este workflow aplica el flujo SDD común de `basic-cycle.md`. La Spec debe expresar el comportamiento esperado y la regresión debe definirse antes de implementar la corrección.
+
+Aplicación de fases: la Constitución fija el defecto y el alcance; la Spec define el comportamiento esperado; Clarificación resuelve reproducción y límites; el test de regresión se define antes de la corrección; Developer valida contra la Spec; después se realiza Aceptación funcional, Auditoría y Decisión de cambio.
+
 Diagnosticar y corregir un error de forma controlada, evitando confundir los síntomas con la causa raíz y reduciendo el riesgo de regresiones.
 
 ## Entradas necesarias

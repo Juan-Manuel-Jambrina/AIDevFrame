@@ -1,5 +1,7 @@
 # Matriz de trazabilidad
 
+La matriz distingue el cambio implementado, la validación, la aceptación funcional, la decisión de cambio y la evidencia Git. No debe interpretarse un test satisfactorio como autorización automática de un commit.
+
 ## Estado de estados
 
 Valores recomendados: `Pendiente`, `En progreso`, `Bloqueado`, `Aprobado con observaciones`, `Aprobado`, `Rechazado`.

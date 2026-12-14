@@ -8,6 +8,7 @@
 - Última actualización:
 - Objetivo implementado:
 - Plan o requisitos relacionados:
+- Constitución y Spec relacionadas:
 
 ## Cambios
 
@@ -23,6 +24,21 @@
 - Resultados:
 - Pruebas no ejecutadas y motivo:
 - Fecha de ejecución de las pruebas:
+
+## Validación contra la Spec
+
+| Criterio de aceptación | Test/verificación | Resultado | Evidencia |
+|---|---|---|---|
+| | | | |
+
+- Estado de validación: `VALIDATED` / `PARTIALLY_VALIDATED` / `BLOCKED`
+- Aceptación funcional pendiente del usuario: Sí / No
+
+## Decisión de cambio
+
+- Estado: `PENDING` / `APPROVED` / `REJECTED` / `DEFERRED`
+- Observaciones o excepciones:
+- Operación Git autorizada: Sí / No / No aplica
 
 ## Problemas y limitaciones
 

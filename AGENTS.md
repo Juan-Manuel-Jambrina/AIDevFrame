@@ -35,6 +35,8 @@ Los detalles de responsabilidad, método de trabajo y formato de salida de cada 
 
 ## 5. Flujo semiautomático
 
+Cada tarea aplica el flujo SDD: `Constitución → Spec → Clarificación → Plan → Tareas → Tests-first → Implementación → Validación → Aceptación funcional → Auditoría → Decisión de cambio → Operación Git autorizada`. La Constitución es independiente y la Spec siempre se persiste. La aceptación funcional, la decisión de cambio y las operaciones Git son gates distintos.
+
 1. El usuario describe una necesidad y selecciona el procedimiento: proyecto nuevo, funcionalidad nueva, corrección de error o refactorización.
 2. Architect analiza el contexto disponible y prepara el plan. Si falta información esencial, pregunta antes de asumir.
 3. El usuario revisa y aprueba, modifica o rechaza el plan.
@@ -65,11 +67,11 @@ Una fase no se considera correcta solo porque las pruebas pasen: también debe c
 
 Cuando exista documentación persistente, relacionar explícitamente:
 
-`Requisito → Plan → Tarea → Cambio → Prueba → Evidencia → Auditoría`
+`Constitución → Spec → Clarificación → Plan → Tarea → Test → Cambio implementado → Validación → Aceptación → Auditoría → Decisión de cambio → Evidencia Git`
 
 Registrar también decisiones arquitectónicas (ADR cuando aporte valor), riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas. Architect y Auditor pueden proponer contenido; Developer lo persiste después de la aprobación correspondiente.
 
-Para cambios no triviales, Developer debe mantener `docs/traceability/matrix.md`. Auditor debe revisar la matriz y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
+Para cambios no triviales de proyectos derivados, Developer debe mantener `docs/traceability/matrix.md`. La evolución interna del repositorio AIDevFrame no se registra como una fila de proyecto en esa matriz, salvo que se decida expresamente lo contrario. Auditor debe revisar la matriz cuando aplique y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
 
 La documentación persistente se guarda en `docs/requirements/`, `docs/planning/`, `docs/implementation/`, `docs/audits/`, `docs/decisions/`, `docs/learning/` y `docs/traceability/`. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente.
 

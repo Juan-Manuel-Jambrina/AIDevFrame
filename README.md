@@ -41,6 +41,7 @@ La aprobación del plan no cambia automáticamente de rol; debes invocar explíc
 - Perfiles tecnológicos para Python, HTML y JavaScript.
 - Trazabilidad entre requisitos, planes, cambios, pruebas y auditorías.
 - Integración inicial con Git local y GitHub mediante operaciones manuales aprobadas.
+- Flujo Spec-Driven Development con Constitución, Spec, clarificación, tests-first, validación y decisión de cambio.
 - Licencia MIT, guía de contribución y política de seguridad.
 
 ## Índice
@@ -73,6 +74,14 @@ La aprobación del plan no cambia automáticamente de rol; debes invocar explíc
 - [Developer Input](.agents/contracts/developer-input.md)
 - [Developer Output](.agents/contracts/developer-output.md)
 - [Audit Output](.agents/contracts/audit-output.md)
+
+### Plantillas SDD
+
+- [Constitution](.agents/templates/constitution.md)
+- [Spec](.agents/templates/spec.md)
+- [Clarification](.agents/templates/clarification.md)
+- [Validation](.agents/templates/validation.md)
+- [Change decision](.agents/templates/change-decision.md)
 
 ### Estándares
 
@@ -133,6 +142,11 @@ Las plantillas disponibles son:
 - [Audit report](.agents/templates/audit-report.md)
 - [ADR](.agents/templates/adr.md)
 - [Project README](.agents/templates/project-readme.md)
+- [Constitution](.agents/templates/constitution.md)
+- [Spec](.agents/templates/spec.md)
+- [Clarification](.agents/templates/clarification.md)
+- [Validation](.agents/templates/validation.md)
+- [Change decision](.agents/templates/change-decision.md)
 
 La plantilla de versión y actualización del framework está en [framework-version.md](docs/framework-version.md).
 
@@ -202,6 +216,16 @@ $auditor-mentor
 10. Revisar el resultado de la auditoría antes de continuar.
 
 ## Flujo normal de trabajo
+
+El ciclo SDD de cada tarea es:
+
+```text
+Constitución → Spec → Clarificación → Plan → Tareas → Tests-first
+→ Implementación → Validación → Aceptación funcional → Auditoría
+→ Decisión de cambio → Operación Git autorizada, si procede
+```
+
+La aceptación funcional, la decisión de cambio y la autorización de operaciones Git son gates independientes.
 
 ```text
 Architect
@@ -293,6 +317,8 @@ Reglas principales:
 Más información en [version-control.md](.agents/standards/version-control.md) y [git-github.md](.agents/workflows/git-github.md).
 
 ## Trazabilidad
+
+La matriz documenta los proyectos derivados que utilizan AIDevFrame; las evoluciones internas del framework quedan fuera de esa matriz salvo decisión explícita.
 
 Cada incremento debe conservar, cuando sea aplicable:
 

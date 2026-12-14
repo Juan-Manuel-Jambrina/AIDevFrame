@@ -6,6 +6,27 @@
 - Tipo: `New Project`, `New Feature`, `Bug Fix` o `Refactoring`.
 - Objetivo:
 
+## Constitución
+
+- ID:
+- Alcance incluido:
+- Alcance excluido:
+- Actores:
+- Restricciones:
+- Definición de terminado:
+
+## Spec
+
+- Ubicación persistente:
+- Escenarios verificables:
+- Criterios de aceptación:
+
+## Clarificación
+
+- Estado: `CLARIFIED` / `PARTIALLY_CLARIFIED` / `BLOCKED`
+- Decisiones y respuestas:
+- Supuestos aceptados:
+
 ## Contexto verificado
 
 - Archivos y componentes revisados:

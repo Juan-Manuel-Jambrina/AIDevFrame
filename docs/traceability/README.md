@@ -1,6 +1,8 @@
 # Trazabilidad
 
-Esta carpeta contiene la matriz persistente que relaciona requisitos, planes, tareas, cambios, pruebas, evidencias y auditorías.
+Esta carpeta contiene la matriz persistente que relaciona Constitución, Spec, clarificaciones, requisitos, planes, tareas, cambios, pruebas, validación, aceptación, evidencias y auditorías.
+
+La matriz está destinada a proyectos derivados que utilizan AIDevFrame. Las evoluciones internas del propio framework no se registran como filas de proyecto en esta matriz, salvo decisión explícita.
 
 ## Ubicaciones documentales
 
@@ -17,9 +19,11 @@ Architect y Auditor generan sus resultados en la conversación, pero no los pers
 
 ## Uso
 
+La cadena SDD recomendada es: `Constitución → Spec → Clarificación → Plan → Tarea → Test → Cambio implementado → Validación → Aceptación funcional → Auditoría → Decisión de cambio → Evidencia Git`.
+
 1. Architect propone los identificadores y relaciones iniciales.
 2. El usuario aprueba el plan.
-3. Developer actualiza la matriz durante la implementación.
+3. Developer actualiza la matriz durante la implementación del proyecto derivado.
 4. Auditor verifica la coherencia de las relaciones y evidencias.
 5. El usuario aprueba el resultado final o acepta las excepciones.
 

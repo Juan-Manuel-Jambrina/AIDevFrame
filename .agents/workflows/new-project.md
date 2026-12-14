@@ -2,6 +2,10 @@
 
 ## Objetivo
 
+Este workflow aplica el flujo SDD común de `basic-cycle.md`. La Constitución y la Spec inicial son independientes y deben aprobarse antes del primer incremento.
+
+Aplicación de fases: la Constitución establece la visión y límites del proyecto; la Spec inicial define el primer incremento verificable; Clarificación precede al diseño; cada incremento posterior repite el ciclo completo, incluyendo tests-first, Validación, Aceptación funcional, Auditoría y Decisión de cambio.
+
 Crear la base de un proyecto nuevo de forma incremental, justificando las decisiones técnicas y evitando construir más estructura o funcionalidad de la necesaria.
 
 ## Entradas necesarias

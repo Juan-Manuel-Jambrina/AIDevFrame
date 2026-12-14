@@ -2,6 +2,10 @@
 
 ## Objetivo
 
+Este workflow aplica el flujo SDD común de `basic-cycle.md`. La Spec define el comportamiento que debe preservarse; la verificación previa puede ser una prueba de caracterización u otra comprobación equivalente justificada.
+
+Aplicación de fases: la Constitución delimita la mejora estructural; la Spec describe el comportamiento que se conserva; Clarificación resuelve contratos y límites; la prueba de caracterización o verificación equivalente precede al cambio; después se valida, acepta, audita y decide el cambio.
+
 Mejorar la estructura interna, legibilidad, mantenibilidad o eficiencia del código sin modificar el comportamiento esperado, las interfaces públicas ni los requisitos funcionales salvo aprobación explícita.
 
 ## Entradas necesarias

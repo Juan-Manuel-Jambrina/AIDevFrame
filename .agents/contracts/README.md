@@ -7,6 +7,7 @@ Estos contratos definen la información mínima que debe intercambiarse entre la
 - Identificar objetivo, alcance, estado y responsable.
 - Separar hechos verificados, supuestos, decisiones, evidencias y limitaciones.
 - Relacionar cada salida con requisitos y criterios de aceptación.
+- Separar aceptación funcional, decisión de cambio y operación Git.
 - No declarar completada una fase sin indicar sus evidencias.
 - Si falta información esencial, detenerse y solicitarla.
 
@@ -19,6 +20,6 @@ Estos contratos definen la información mínima que debe intercambiarse entre la
 
 ## Estados permitidos
 
-`DRAFT` → `PENDING_APPROVAL` → `APPROVED` → `IN_PROGRESS` → `READY_FOR_AUDIT` → `APPROVED_WITHOUT_BLOCKERS` o `CHANGES_REQUESTED`.
+`DRAFT` → `PENDING_APPROVAL` → `APPROVED` → `IN_PROGRESS` → `READY_FOR_AUDIT` → `AUDIT_APPROVED` o `CHANGES_REQUESTED` → `VALIDATED` → `FUNCTIONALLY_ACCEPTED` → `CHANGE_APPROVED` o `CHANGE_DEFERRED`.
 
 Un cambio en estado debe estar respaldado por una decisión o evidencia.
