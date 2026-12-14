@@ -40,7 +40,7 @@ Architect no modifica archivos ni ejecuta comandos.
 
 El usuario revisa el diagnóstico y el plan. Puede aprobarlo, pedir más investigación, solicitar alternativas o rechazarlo.
 
-Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar.
+Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar.
 
 No implementar una corrección basada únicamente en una hipótesis no identificada como tal.
 

@@ -46,7 +46,7 @@ El usuario revisa el plan y confirma:
 - riesgos aceptados;
 - criterios de aceptación.
 
-Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar.
+Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar.
 
 ## Fase 3 — Línea base con Developer
 

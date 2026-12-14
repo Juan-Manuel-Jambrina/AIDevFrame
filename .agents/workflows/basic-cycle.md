@@ -26,7 +26,7 @@ La invocación explícita es obligatoria para cambiar de fase. La aprobación de
 
 ## Persistencia del plan
 
-El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente el rol Developer mediante el adaptador. Developer debe guardar el plan aprobado en `docs/planning/` utilizando `.agents/templates/plan.md` antes de modificar código.
+El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente el rol Developer mediante el adaptador. En un proyecto derivado, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el `README.md` de cada carpeta creada, y guardar el plan aprobado utilizando `.agents/templates/plan.md` antes de modificar código. En el repositorio AIDevFrame no debe crear estos artefactos para documentar su propia evolución.
 
 No debe suponerse que una conversación nueva transmite automáticamente el contexto de otra.
 
@@ -109,13 +109,20 @@ Auditor debe revisar directamente el repositorio y no limitarse al informe de De
 
 ## Artefactos recomendados
 
-Cuando el proyecto crezca, guardar mediante Developer los documentos aprobados en ubicaciones como:
+En proyectos derivados, crear mediante Developer únicamente las ubicaciones necesarias. `docs/README.md` y cada README de subcarpeta deben basarse en `.agents/templates/documentation-directory-readme.md` y adaptarse a su contenido real.
+
+Las ubicaciones disponibles son:
 
 - `docs/requirements/` — requisitos y criterios de aceptación.
 - `docs/planning/` — planes aprobados.
 - `docs/architecture/` — arquitectura y ADR.
+- `docs/implementation/` — informes de Developer.
 - `docs/audits/` — auditorías.
+- `docs/decisions/` — decisiones de cambio y ADR cuando corresponda.
 - `docs/learning/` — lecciones y conceptos relevantes.
+- `docs/traceability/` — matriz y guía de relaciones entre artefactos.
+
+La carpeta `docs/` y sus subcarpetas se crean bajo demanda, no como parte del repositorio plantilla AIDevFrame.
 
 No crear estos directorios hasta que el proyecto piloto lo justifique.
 

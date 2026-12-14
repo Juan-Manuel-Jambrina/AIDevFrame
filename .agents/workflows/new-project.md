@@ -42,7 +42,7 @@ La arquitectura debe ser proporcional al alcance y no imponer el mismo patrón a
 
 El usuario revisa y aprueba el alcance, la tecnología, la arquitectura y el primer incremento.
 
-Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar.
+Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar.
 
 No iniciar una implementación completa sin dividir el proyecto en incrementos revisables.
 

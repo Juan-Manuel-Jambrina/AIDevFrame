@@ -30,9 +30,10 @@ VS Code proporciona el workspace y la terminal integrada. OpenCode carga la conf
 6. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
 7. Seleccionar manualmente `developer` y proporcionar el Plan aprobado.
 8. Revisar tests, implementación y validación.
-9. Seleccionar manualmente `auditor` y proporcionar sus evidencias.
-10. Aprobar funcionalmente el resultado y decidir el cambio.
-11. Autorizar Git por separado.
+9. Aprobar funcionalmente el resultado antes de iniciar la auditoría.
+10. Seleccionar manualmente `auditor` y proporcionar sus evidencias.
+11. Tomar la decisión de cambio después de una auditoría aprobada.
+12. Autorizar Git por separado.
 
 La selección se realiza en OpenCode, no en el selector de agentes de VS Code.
 

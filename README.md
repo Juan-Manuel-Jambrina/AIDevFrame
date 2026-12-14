@@ -14,6 +14,12 @@ Su objetivo no es generar código sin control, sino establecer una metodología 
    - **Auditor & Mentor** para revisar cambios y evidencias.
 4. Indica la tarea concreta y el procedimiento: `New Project`, `New Feature`, `Bug Fix` o `Refactoring`.
 
+Al comenzar, puedes pedir esta confirmación antes de trabajar:
+
+> Confirma la superficie utilizada (Codex, GitHub Copilot Chat u OpenCode), el adaptador o configuración nativa cargada, el repositorio y el rol activo. Distingue lo verificado de lo que solo puedas inferir y no implementes todavía.
+
+La herramienta anfitriona determina su adaptador mediante sus convenciones nativas: Codex utiliza `.agents/skills/`, Copilot `.github/` y OpenCode `.opencode/`. Si el agente no puede confirmar la superficie, el adaptador o el rol, debe indicarlo y esperar confirmación.
+
 Para Copilot Chat en VS Code, utiliza `.github/copilot-instructions.md` y selecciona los custom agents de `.github/agents/`. Los prompts de `.github/prompts/` son un fallback. Para otros agentes, utiliza el adaptador correspondiente cuando exista.
 
 Ejemplo para una sesión Architect:
@@ -64,12 +70,15 @@ Las skills anteriores son la integración específica de Codex. El núcleo metod
 
 ### Adaptadores
 
+- [Codex](.agents/adapters/codex/README.md)
 - [GitHub Copilot Chat en VS Code](.agents/adapters/copilot-chat/README.md)
 - [OpenCode desde VS Code](.agents/adapters/opencode/README.md)
 
 En Copilot Chat, los roles se seleccionan desde los custom agents de `.github/agents/`. Los prompts de `.github/prompts/` se mantienen como fallback para superficies que no soporten custom agents.
 
 En OpenCode, los roles se seleccionan desde los agentes Markdown de `.opencode/agents/`. VS Code proporciona el workspace y la terminal integrada; no se utiliza una extensión de VS Code.
+
+La carpeta `.agents/adapters/` contiene la documentación común de los adaptadores, no necesariamente los archivos que cada herramienta descubre de forma nativa. Por eso las configuraciones específicas permanecen en sus ubicaciones propias: las skills de Codex en `.agents/skills/`, los custom agents de Copilot en `.github/agents/` y los agentes de OpenCode en `.opencode/agents/`. Mover estos archivos dentro de `.agents/adapters/` podría impedir que la herramienta correspondiente los cargase automáticamente.
 
 - [AIDevFrame Architect](.github/agents/architect.agent.md)
 - [AIDevFrame Developer](.github/agents/developer.agent.md)
@@ -99,6 +108,8 @@ En OpenCode, los roles se seleccionan desde los agentes Markdown de `.opencode/a
 - [Clarification](.agents/templates/clarification.md)
 - [Validation](.agents/templates/validation.md)
 - [Change decision](.agents/templates/change-decision.md)
+- [Framework version](.agents/templates/framework-version.md)
+- [Documentation directory README](.agents/templates/documentation-directory-readme.md)
 
 ### Estándares
 
@@ -123,12 +134,11 @@ En OpenCode, los roles se seleccionan desde los agentes Markdown de `.opencode/a
 
 ### Trazabilidad
 
-- [Guía de trazabilidad](docs/traceability/README.md)
-- [Matriz de trazabilidad](docs/traceability/matrix.md)
+La guía y la matriz de trazabilidad se crean en el proyecto derivado cuando el primer cambio documentado las necesita. No forman parte del estado persistente de AIDevFrame.
 
 ### Documentación persistente
 
-Los documentos de trabajo se guardan en `docs/` después de la aprobación correspondiente:
+Los documentos de trabajo de un proyecto derivado se guardan en `docs/` después de la aprobación correspondiente. Developer crea esta carpeta bajo demanda, añade `docs/README.md` para describir la estructura general y añade un `README.md` descriptivo en cada subcarpeta creada:
 
 ```text
 docs/
@@ -140,6 +150,8 @@ docs/
 ├── learning/         Conceptos y lecciones aprendidas
 └── traceability/     Matriz y guía de trazabilidad
 ```
+
+La estructura anterior es una referencia para proyectos derivados; AIDevFrame no contiene esas carpetas ni sus documentos de trabajo.
 
 Procedimiento para proyectos derivados:
 
@@ -169,7 +181,7 @@ Las plantillas disponibles son:
 - [Validation](.agents/templates/validation.md)
 - [Change decision](.agents/templates/change-decision.md)
 
-La plantilla de versión y actualización del framework está en [framework-version.md](docs/framework-version.md).
+La plantilla de versión y actualización del framework está en [.agents/templates/framework-version.md](.agents/templates/framework-version.md). La copia de un proyecto derivado se guarda como `docs/framework-version.md`.
 
 Para cambios menores puede utilizarse una entrada simplificada en la matriz.
 
@@ -230,13 +242,16 @@ Selecciona `AIDevFrame Developer` e implementa únicamente el Plan aprobado.
 ```
 
 8. Proporcionar el plan aprobado y autorizar únicamente el alcance acordado.
-9. Invocar explícitamente Auditor:
+9. Realizar la aceptación funcional del resultado.
+10. Invocar explícitamente Auditor:
 
 ```text
 Selecciona `AIDevFrame Auditor & Mentor` y audita la implementación y sus evidencias.
 ```
 
-10. Revisar el resultado de la auditoría antes de continuar.
+11. Revisar el resultado de la auditoría.
+12. Tomar la decisión de cambio.
+13. Autorizar Git por separado.
 
 ### Inicio con OpenCode desde VS Code
 
@@ -246,8 +261,11 @@ Selecciona `AIDevFrame Auditor & Mentor` y audita la implementación y sus evide
 4. Seleccionar `architect` y solicitar el workflow correspondiente.
 5. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
 6. Seleccionar `developer` e implementar únicamente el Plan aprobado.
-7. Seleccionar `auditor` y revisar las evidencias.
-8. Autorizar la decisión de cambio y Git por separado.
+7. Revisar tests, implementación y validación.
+8. Aprobar funcionalmente el resultado.
+9. Seleccionar `auditor` y revisar las evidencias.
+10. Tomar la decisión de cambio después de una auditoría aprobada.
+11. Autorizar Git por separado.
 
 ## Flujo normal de trabajo
 
@@ -360,7 +378,7 @@ Registrar también decisiones arquitectónicas, riesgos, limitaciones, deuda té
 
 ### Matriz de trazabilidad
 
-La matriz persistente se encuentra en [docs/traceability/matrix.md](docs/traceability/matrix.md) y su guía de uso en [docs/traceability/README.md](docs/traceability/README.md).
+En un proyecto derivado, la matriz persistente se encuentra en `docs/traceability/matrix.md` y su guía en `docs/traceability/README.md`, creados por Developer junto con el `README.md` de la subcarpeta cuando el plan aprobado lo requiera.
 
 Para cambios no triviales de proyectos derivados, utilizar identificadores relacionados:
 

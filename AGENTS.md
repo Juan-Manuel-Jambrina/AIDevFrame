@@ -8,6 +8,8 @@ Estas instrucciones son reglas de trabajo del repositorio. No constituyen una co
 
 Al iniciar una sesión, presenta o referencia brevemente la guía **Inicio de una nueva sesión** de `README.md`: repositorio correcto, rol explícito, procedimiento aplicable y transición manual entre Architect, Developer y Auditor & Mentor. No asumas que aprobar un plan cambia automáticamente de rol.
 
+Como comprobación inicial recomendada, el usuario puede pedir al agente que confirme la superficie utilizada (`Codex`, `GitHub Copilot Chat` u `OpenCode`), el adaptador o configuración nativa cargada y el rol activo. El agente debe distinguir hechos observados de inferencias: si no puede verificar alguno de esos datos, debe declararlo y solicitar la selección o confirmación correspondiente antes de continuar.
+
 ## 2. Principios
 
 - Priorizar la solución más sencilla que satisfaga los requisitos.
@@ -42,10 +44,12 @@ Cada tarea aplica el flujo SDD: `Constitución → Spec → Clarificación → P
 3. El usuario revisa y aprueba, modifica o rechaza el plan.
 4. El usuario debe invocar explícitamente el rol Developer mediante el adaptador después de aprobar el plan. La aprobación por sí sola no autoriza a cambiar de rol ni a implementar.
 5. Developer implementa un incremento limitado, registra trazabilidad y ejecuta las pruebas adecuadas al riesgo.
-6. El usuario debe invocar explícitamente el rol Auditor & Mentor mediante el adaptador para iniciar la auditoría.
-7. Auditor & Mentor revisa directamente el resultado y las evidencias.
-8. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador para corregirlas.
-9. Auditor vuelve a revisar los cambios y el usuario aprueba el incremento antes de continuar.
+6. El usuario realiza la aceptación funcional y confirma si el resultado cumple la Spec.
+7. El usuario debe invocar explícitamente el rol Auditor & Mentor mediante el adaptador para iniciar la auditoría.
+8. Auditor & Mentor revisa directamente el resultado y las evidencias.
+9. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador para corregirlas.
+10. Tras una corrección relevante, Auditor vuelve a revisar los cambios.
+11. Después de una auditoría aprobada, el usuario toma la decisión de cambio.
 
 No existe coordinación automática obligatoria entre los tres roles en esta primera versión.
 
@@ -73,9 +77,9 @@ Registrar también decisiones arquitectónicas (ADR cuando aporte valor), riesgo
 
 Para cambios no triviales de proyectos derivados, Developer debe mantener `docs/traceability/matrix.md`. La evolución interna del repositorio AIDevFrame no se registra como una fila de proyecto en esa matriz, salvo que se decida expresamente lo contrario. Auditor debe revisar la matriz cuando aplique y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
 
-La documentación persistente se guarda en `docs/requirements/`, `docs/planning/`, `docs/implementation/`, `docs/audits/`, `docs/decisions/`, `docs/learning/` y `docs/traceability/`. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente.
+En proyectos derivados, la documentación persistente se crea bajo demanda en `docs/`: `requirements/`, `planning/`, `implementation/`, `audits/`, `decisions/`, `learning/` y `traceability/`, según aplique. Developer crea `docs/` y solo las subcarpetas necesarias como parte del plan aprobado; al crear `docs/` debe añadir `docs/README.md` para explicar la estructura general y, al crear cada subcarpeta, debe añadir también un `README.md` que explique su propósito, el contenido esperado y sus convenciones. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente. AIDevFrame no mantiene aquí artefactos de tareas propias ni una matriz de su evolución interna.
 
-Las decisiones arquitectónicas relevantes deben utilizar `.agents/templates/adr.md`. Los proyectos derivados pueden utilizar `.agents/templates/project-readme.md` y deben registrar la versión de AIDevFrame en `docs/framework-version.md`. Las actualizaciones del framework se realizan manualmente, comparando cambios y preservando personalizaciones locales.
+Las decisiones arquitectónicas relevantes deben utilizar `.agents/templates/adr.md`. Los proyectos derivados pueden utilizar `.agents/templates/project-readme.md` y `.agents/templates/framework-version.md`; cuando proceda, Developer copiará esta última como `docs/framework-version.md`. Las actualizaciones del framework se realizan manualmente, comparando cambios y preservando personalizaciones locales.
 
 ## 8. Reglas de calidad y seguridad
 

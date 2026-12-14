@@ -1,6 +1,6 @@
 # Versión de AIDevFrame
 
-Este archivo registra la versión del framework utilizada por el proyecto.
+Este archivo se copia a `docs/framework-version.md` de un proyecto derivado para registrar la versión del framework utilizada.
 
 ## Registro
 

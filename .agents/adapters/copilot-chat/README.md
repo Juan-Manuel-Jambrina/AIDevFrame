@@ -31,8 +31,10 @@
 5. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
 6. Seleccionar manualmente `AIDevFrame Developer` y proporcionar el Plan aprobado.
 7. Revisar tests, implementación y validación.
-8. Seleccionar manualmente `AIDevFrame Auditor & Mentor` y proporcionar sus evidencias.
-9. Decidir el cambio y autorizar Git separadamente.
+8. Aprobar funcionalmente el resultado.
+9. Seleccionar manualmente `AIDevFrame Auditor & Mentor` y proporcionar sus evidencias.
+10. Decidir el cambio después de una auditoría aprobada.
+11. Autorizar Git separadamente.
 
 ## Fallback: prompts
 
@@ -62,3 +64,5 @@ Este adaptador alcanza Nivel 3 porque completó un piloto en VS Code con Copilot
 - No se modificaron `.agents/` ni `.github/agents/` del proyecto piloto.
 
 Limitación conocida: el piloto no tenía una baseline Git verificable.
+
+La evidencia del piloto procede de sesiones revisadas por el usuario y no implica aislamiento técnico más allá de la configuración efectiva de Copilot Chat y VS Code.

@@ -20,6 +20,6 @@ Estos contratos definen la información mínima que debe intercambiarse entre la
 
 ## Estados permitidos
 
-`DRAFT` → `PENDING_APPROVAL` → `APPROVED` → `IN_PROGRESS` → `READY_FOR_AUDIT` → `AUDIT_APPROVED` o `CHANGES_REQUESTED` → `VALIDATED` → `FUNCTIONALLY_ACCEPTED` → `CHANGE_APPROVED` o `CHANGE_DEFERRED`.
+`DRAFT` → `PENDING_APPROVAL` → `APPROVED` → `IN_PROGRESS` → `READY_FOR_AUDIT` → `VALIDATED` → `FUNCTIONALLY_ACCEPTED` → `AUDIT_APPROVED` o `CHANGES_REQUESTED` → `CHANGE_APPROVED` o `CHANGE_DEFERRED`.
 
 Un cambio en estado debe estar respaldado por una decisión o evidencia.

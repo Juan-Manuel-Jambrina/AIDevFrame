@@ -39,7 +39,7 @@ Architect no implementa ni persiste cambios.
 
 El usuario revisa el plan y lo aprueba, modifica o rechaza.
 
-El flujo normal utiliza la misma conversación. Después de la aprobación, Developer debe persistir el plan en `docs/planning/` utilizando `.agents/templates/plan.md` antes de implementar. No iniciar Developer con un plan ambiguo o no aprobado.
+El flujo normal utiliza la misma conversación. Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar. No iniciar Developer con un plan ambiguo o no aprobado.
 
 ## Fase 3 — Implementación con Developer
 
@@ -58,7 +58,11 @@ Developer debe:
 
 Debe detenerse ante cambios arquitectónicos, dependencias nuevas o ampliaciones de alcance no aprobadas.
 
-## Fase 4 — Auditoría
+## Fase 4 — Validación y aceptación funcional
+
+Developer debe validar cada criterio de la Spec y entregar sus evidencias. El usuario debe aceptar funcionalmente el resultado antes de iniciar la auditoría.
+
+## Fase 5 — Auditoría
 
 Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar el requisito, el plan, los cambios y las evidencias.
 
