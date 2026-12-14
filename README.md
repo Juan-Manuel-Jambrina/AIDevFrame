@@ -65,8 +65,11 @@ Las skills anteriores son la integración específica de Codex. El núcleo metod
 ### Adaptadores
 
 - [GitHub Copilot Chat en VS Code](.agents/adapters/copilot-chat/README.md)
+- [OpenCode desde VS Code](.agents/adapters/opencode/README.md)
 
 En Copilot Chat, los roles se seleccionan desde los custom agents de `.github/agents/`. Los prompts de `.github/prompts/` se mantienen como fallback para superficies que no soporten custom agents.
+
+En OpenCode, los roles se seleccionan desde los agentes Markdown de `.opencode/agents/`. VS Code proporciona el workspace y la terminal integrada; no se utiliza una extensión de VS Code.
 
 - [AIDevFrame Architect](.github/agents/architect.agent.md)
 - [AIDevFrame Developer](.github/agents/developer.agent.md)
@@ -183,7 +186,7 @@ Si `AIDevFrame` está configurado como repositorio plantilla:
 5. Clonarlo localmente.
 6. Abrirlo en VS Code.
 
-El proyecto heredará `AGENTS.md`, `.agents/` y, si se utiliza Copilot Chat en VS Code, `.github/`. Tendrá su propio historial Git y remoto.
+El proyecto heredará `AGENTS.md`, `.agents/` y, si se utiliza Copilot Chat u OpenCode desde VS Code, `.github/` o `.opencode/` respectivamente. Tendrá su propio historial Git y remoto.
 
 ### Copia manual
 
@@ -193,6 +196,7 @@ Si no se utiliza una plantilla, copiar al nuevo proyecto:
 AGENTS.md
 .agents/
 .github/
+.opencode/
 ```
 
 No copiar la carpeta `.git` de AIDevFrame.
@@ -201,7 +205,7 @@ El nuevo proyecto debe conservar su propio `README.md`, adaptado a su producto y
 
 ## Inicio de un proyecto nuevo
 
-Desde la raíz del nuevo repositorio:
+Desde la raíz del nuevo repositorio con Copilot Chat:
 
 1. Abrir el proyecto en VS Code con Copilot Chat.
 2. Comprobar que `AGENTS.md` está en la raíz.
@@ -234,6 +238,17 @@ Selecciona `AIDevFrame Auditor & Mentor` y audita la implementación y sus evide
 
 10. Revisar el resultado de la auditoría antes de continuar.
 
+### Inicio con OpenCode desde VS Code
+
+1. Abrir el proyecto en VS Code.
+2. Comprobar que `AGENTS.md` y `.opencode/agents/` están en la raíz.
+3. Iniciar OpenCode desde la terminal integrada.
+4. Seleccionar `architect` y solicitar el workflow correspondiente.
+5. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
+6. Seleccionar `developer` e implementar únicamente el Plan aprobado.
+7. Seleccionar `auditor` y revisar las evidencias.
+8. Autorizar la decisión de cambio y Git por separado.
+
 ## Flujo normal de trabajo
 
 El ciclo SDD de cada tarea es:
@@ -264,7 +279,7 @@ La transición entre roles siempre debe ser explícita:
 
 ## Selección de roles y contexto
 
-Invoca explícitamente el rol correspondiente mediante el adaptador del agente. En Copilot Chat se seleccionan los custom agents de `.github/agents/`; los prompts de `.github/prompts/` son un fallback. En Codex se utilizan sus skills; otros adaptadores pueden definir otro mecanismo. `AGENTS.md` define las reglas comunes y la carga selectiva de contexto.
+Invoca explícitamente el rol correspondiente mediante el adaptador del agente. En Copilot Chat se seleccionan los custom agents de `.github/agents/`; los prompts de `.github/prompts/` son un fallback. En OpenCode se seleccionan los agentes de `.opencode/agents/`. En Codex se utilizan sus skills; otros adaptadores pueden definir otro mecanismo. `AGENTS.md` define las reglas comunes y la carga selectiva de contexto.
 
 La transición entre fases es manual: el usuario aprueba Constitución, Spec, clarificaciones y plan antes de Developer; acepta funcionalmente el resultado antes de Auditor; y decide el cambio después de la auditoría. Si se cambia de conversación, los documentos aprobados deben conservarse en `docs/` y el plan debe poder leerse desde `docs/planning/`.
 
@@ -413,5 +428,6 @@ La primera versión del framework incluye:
 - Plantillas SDD para Constitución, Spec, Clarificación, Validación y Decisión de cambio.
 - Adaptador documental de Nivel 3 verificado para Copilot Chat en VS Code.
 - Custom agents de Architect, Developer y Auditor & Mentor para el selector de Copilot Chat.
+- Adaptador documental de OpenCode desde VS Code con `LEVEL-3-VERIFIED`, validado mediante piloto aislado.
 
-Esta integración se validó mediante un piloto reversible de un proyecto derivado. Las futuras evoluciones de AIDevFrame deben seguir validándose con proyectos piloto antes de añadir más perfiles, automatización o integraciones.
+Los adaptadores de Copilot Chat y OpenCode se validaron mediante pilotos reversibles de proyectos derivados. Las futuras evoluciones de AIDevFrame deben seguir validándose con proyectos piloto antes de añadir más perfiles, automatización o integraciones.

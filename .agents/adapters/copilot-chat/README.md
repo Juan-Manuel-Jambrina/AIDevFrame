@@ -6,7 +6,7 @@
 - Superficie: VS Code.
 - Tipo: integración documental; no es una extensión de VS Code.
 - Nivel: `LEVEL-3-VERIFIED`.
-- Gemini, Claude y OpenCode: fuera del alcance de este adaptador.
+- Gemini y Claude: fuera del alcance de este adaptador. OpenCode dispone de un adaptador independiente.
 
 ## Entradas del adaptador
 
