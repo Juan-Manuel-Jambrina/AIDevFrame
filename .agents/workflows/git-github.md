@@ -26,7 +26,7 @@ No incluye:
 
 ## Fase 1 — Preparación
 
-Invocar `$developer` solo después de disponer de una tarea aprobada.
+Invocar el rol Developer mediante el adaptador solo después de disponer de una tarea aprobada.
 
 Developer debe:
 

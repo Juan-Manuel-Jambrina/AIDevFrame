@@ -53,6 +53,6 @@ Para cada incidencia indicar:
 
 ## Decisión
 
-Indicar si el resultado queda aprobado, aprobado con observaciones o bloqueado, y qué debe ocurrir a continuación.
+Indicar el estado canónico (`AUDIT_APPROVED` o `CHANGES_REQUESTED`), las observaciones no bloqueantes y qué debe ocurrir a continuación.
 
 La auditoría no autoriza por sí sola la decisión de cambio ni operaciones Git.

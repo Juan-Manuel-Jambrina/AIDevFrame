@@ -22,7 +22,7 @@ Si faltan datos esenciales, Architect debe preguntar antes de seleccionar tecnol
 
 ## Fase 1 — Descubrimiento con Architect
 
-Invocar `$architect` y solicitar:
+Invocar el rol Architect mediante el adaptador y solicitar:
 
 1. Objetivo y alcance inicial.
 2. Usuarios, casos de uso y criterios de éxito.
@@ -48,7 +48,7 @@ No iniciar una implementación completa sin dividir el proyecto en incrementos r
 
 ## Fase 3 — Fundación del proyecto con Developer
 
-Invocar `$developer` con el plan aprobado.
+Invocar el rol Developer mediante el adaptador con el plan aprobado.
 
 Developer debe:
 
@@ -65,7 +65,7 @@ No añadir infraestructura, abstracciones o automatización futura sin necesidad
 
 ## Fase 4 — Auditoría de la base
 
-Invocar `$auditor-mentor` y proporcionar:
+Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar:
 
 - requisitos iniciales;
 - plan aprobado;

@@ -2,17 +2,19 @@
 
 AIDevFrame es un framework reutilizable de ingeniería de software asistida por agentes. Organiza el desarrollo completo en ciclos incrementales, trazables y controlados, desde el análisis de necesidades hasta la implementación, las pruebas, la auditoría y el aprendizaje.
 
-Su objetivo no es generar código sin control, sino establecer una metodología reutilizable para trabajar con Codex en proyectos nuevos y existentes.
+Su objetivo no es generar código sin control, sino establecer una metodología reutilizable para trabajar con agentes de IA en proyectos nuevos y existentes.
 
 ## Inicio de una nueva sesión
 
-1. Abre una nueva conversación en la extensión oficial de Codex en VS Code.
+1. Abre el proyecto en la herramienta del agente elegido.
 2. Abre el repositorio correcto: `AIDevFrame`.
 3. Invoca explícitamente el rol correspondiente:
    - **Architect** para analizar y preparar un plan.
    - **Developer** para implementar un plan aprobado.
    - **Auditor & Mentor** para revisar cambios y evidencias.
 4. Indica la tarea concreta y el procedimiento: `New Project`, `New Feature`, `Bug Fix` o `Refactoring`.
+
+Para Copilot Chat en VS Code, utiliza `.github/copilot-instructions.md` y selecciona los custom agents de `.github/agents/`. Los prompts de `.github/prompts/` son un fallback. Para otros agentes, utiliza el adaptador correspondiente cuando exista.
 
 Ejemplo para una sesión Architect:
 
@@ -34,7 +36,7 @@ La aprobación del plan no cambia automáticamente de rol; debes invocar explíc
 ## Qué proporciona
 
 - Tres roles especializados: Architect, Developer y Auditor & Mentor.
-- Skills invocables desde Codex.
+- Adaptadores documentales para agentes compatibles.
 - Workflows para proyectos nuevos, funcionalidades, errores y refactorizaciones.
 - Contratos de comunicación entre fases.
 - Estándares generales de arquitectura, desarrollo, testing, seguridad, documentación y Git.
@@ -57,6 +59,18 @@ La aprobación del plan no cambia automáticamente de rol; debes invocar explíc
 - [Architect skill](.agents/skills/architect/SKILL.md)
 - [Developer skill](.agents/skills/developer/SKILL.md)
 - [Auditor & Mentor skill](.agents/skills/auditor-mentor/SKILL.md)
+
+Las skills anteriores son la integración específica de Codex. El núcleo metodológico se encuentra en los roles, workflows, contratos y plantillas; otros agentes utilizan sus propios adaptadores.
+
+### Adaptadores
+
+- [GitHub Copilot Chat en VS Code](.agents/adapters/copilot-chat/README.md)
+
+En Copilot Chat, los roles se seleccionan desde los custom agents de `.github/agents/`. Los prompts de `.github/prompts/` se mantienen como fallback para superficies que no soporten custom agents.
+
+- [AIDevFrame Architect](.github/agents/architect.agent.md)
+- [AIDevFrame Developer](.github/agents/developer.agent.md)
+- [AIDevFrame Auditor & Mentor](.github/agents/auditor.agent.md)
 
 ### Workflows
 
@@ -169,7 +183,7 @@ Si `AIDevFrame` está configurado como repositorio plantilla:
 5. Clonarlo localmente.
 6. Abrirlo en VS Code.
 
-El proyecto heredará `AGENTS.md` y `.agents/`, pero tendrá su propio historial Git y remoto.
+El proyecto heredará `AGENTS.md`, `.agents/` y, si se utiliza Copilot Chat en VS Code, `.github/`. Tendrá su propio historial Git y remoto.
 
 ### Copia manual
 
@@ -178,6 +192,7 @@ Si no se utiliza una plantilla, copiar al nuevo proyecto:
 ```text
 AGENTS.md
 .agents/
+.github/
 ```
 
 No copiar la carpeta `.git` de AIDevFrame.
@@ -188,13 +203,13 @@ El nuevo proyecto debe conservar su propio `README.md`, adaptado a su producto y
 
 Desde la raíz del nuevo repositorio:
 
-1. Abrir el proyecto en VS Code con la extensión de Codex.
+1. Abrir el proyecto en VS Code con Copilot Chat.
 2. Comprobar que `AGENTS.md` está en la raíz.
-3. Comprobar las skills disponibles con `/skills`.
-4. Invocar explícitamente Architect:
+3. Comprobar que existen `.github/copilot-instructions.md`, `.github/agents/` y `.github/prompts/`.
+4. Seleccionar `AIDevFrame Architect` en el selector de Copilot Chat:
 
 ```text
-$architect
+Analiza la necesidad como Architect de AIDevFrame.
 ```
 
 5. Solicitar el workflow `New Project`:
@@ -207,14 +222,14 @@ Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requis
 7. Invocar explícitamente Developer:
 
 ```text
-$developer
+Selecciona `AIDevFrame Developer` e implementa únicamente el Plan aprobado.
 ```
 
 8. Proporcionar el plan aprobado y autorizar únicamente el alcance acordado.
 9. Invocar explícitamente Auditor:
 
 ```text
-$auditor-mentor
+Selecciona `AIDevFrame Auditor & Mentor` y audita la implementación y sus evidencias.
 ```
 
 10. Revisar el resultado de la auditoría antes de continuar.
@@ -249,7 +264,7 @@ La transición entre roles siempre debe ser explícita:
 
 ## Selección de roles y contexto
 
-Invoca explícitamente la skill del rol correspondiente (`$architect`, `$developer` o `$auditor-mentor`) según la fase. La skill remite al rol detallado, al workflow aplicable y al perfil tecnológico; `AGENTS.md` define las reglas globales y la carga selectiva de contexto.
+Invoca explícitamente el rol correspondiente mediante el adaptador del agente. En Copilot Chat se seleccionan los custom agents de `.github/agents/`; los prompts de `.github/prompts/` son un fallback. En Codex se utilizan sus skills; otros adaptadores pueden definir otro mecanismo. `AGENTS.md` define las reglas comunes y la carga selectiva de contexto.
 
 La transición entre fases es manual: el usuario aprueba Constitución, Spec, clarificaciones y plan antes de Developer; acepta funcionalmente el resultado antes de Auditor; y decide el cambio después de la auditoría. Si se cambia de conversación, los documentos aprobados deben conservarse en `docs/` y el plan debe poder leerse desde `docs/planning/`.
 
@@ -362,11 +377,11 @@ La matriz es semiautomática: los agentes pueden mantenerla, pero las decisiones
 
 ## Permisos y limitaciones
 
-Las restricciones de Architect y Auditor son reglas procedimentales. Codex puede no ofrecer aislamiento técnico independiente por rol.
+Las restricciones de Architect y Auditor son reglas procedimentales. La herramienta elegida puede no ofrecer aislamiento técnico independiente por rol.
 
 Por ello:
 
-- Mantener el modo de aprobación en **Solicitar aprobación**.
+- Mantener el modo de aprobación disponible en la herramienta elegida.
 - Usar conversaciones separadas para tareas importantes.
 - Rechazar operaciones de escritura iniciadas desde Architect o Auditor.
 - Revisar manualmente las operaciones sensibles.
@@ -396,5 +411,7 @@ La primera versión del framework incluye:
 - Integración básica con Git y GitHub.
 - Flujo SDD integrado: Constitución, Spec, Clarificación, tests-first, Validación, Aceptación funcional, Auditoría y Decisión de cambio.
 - Plantillas SDD para Constitución, Spec, Clarificación, Validación y Decisión de cambio.
+- Adaptador documental de Nivel 3 verificado para Copilot Chat en VS Code.
+- Custom agents de Architect, Developer y Auditor & Mentor para el selector de Copilot Chat.
 
 Esta integración se validó mediante un piloto reversible de un proyecto derivado. Las futuras evoluciones de AIDevFrame deben seguir validándose con proyectos piloto antes de añadir más perfiles, automatización o integraciones.

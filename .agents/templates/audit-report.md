@@ -2,7 +2,7 @@
 
 ## Estado
 
-- Resultado: `APPROVED` / `APPROVED_WITH_OBSERVATIONS` / `BLOCKED`
+- Resultado: `AUDIT_APPROVED` / `CHANGES_REQUESTED`
 - Fecha:
 - Auditor:
 - Plan relacionado:
@@ -31,3 +31,5 @@
 ## Aprendizaje y lecciones
 
 ## Limitaciones
+
+Las observaciones no bloqueantes deben registrarse como incidencias o recomendaciones sin crear un tercer estado de auditoría.

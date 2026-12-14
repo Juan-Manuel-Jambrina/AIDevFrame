@@ -1,4 +1,4 @@
-# AIDevFrame — instrucciones permanentes para Codex
+# AIDevFrame — instrucciones permanentes para agentes de IA
 
 ## 1. Propósito
 
@@ -13,7 +13,7 @@ Al iniciar una sesión, presenta o referencia brevemente la guía **Inicio de un
 - Priorizar la solución más sencilla que satisfaga los requisitos.
 - Trabajar de forma incremental y evitar la sobreingeniería.
 - Separar requisitos, diseño, implementación, verificación y auditoría.
-- No inventar capacidades de Codex, del IDE, de una herramienta ni de una tecnología.
+- No inventar capacidades del agente, del IDE, de una herramienta ni de una tecnología.
 - Distinguir hechos verificados, supuestos, propuestas, problemas confirmados y riesgos potenciales.
 - Mantener cambios pequeños, revisables y relacionados con un objetivo explícito.
 - No introducir funcionalidades, dependencias o cambios arquitectónicos fuera del alcance aprobado.
@@ -29,7 +29,7 @@ Los detalles de responsabilidad, método de trabajo y formato de salida de cada 
 
 - Architect y Auditor & Mentor son roles de solo lectura por diseño del procedimiento: no deben crear, modificar o eliminar archivos ni ejecutar comandos.
 - Developer es el único rol autorizado por este marco para escribir archivos, ejecutar comandos, instalar dependencias autorizadas y ejecutar pruebas.
-- Estas restricciones son instrucciones de comportamiento, no una garantía técnica de permisos. La interfaz o sesión de Codex debe configurarse por separado con el modo de sandbox/aprobación disponible; si la extensión no ofrece una separación por agente, el usuario debe iniciar sesiones separadas y considerar que Architect/Auditor no están técnicamente aislados.
+- Estas restricciones son instrucciones de comportamiento, no una garantía técnica de permisos. La interfaz o sesión del agente debe configurarse por separado con el modo de sandbox/aprobación disponible; si la herramienta no ofrece una separación por agente, el usuario debe iniciar sesiones separadas y considerar que Architect/Auditor no están técnicamente aislados.
 - Nunca afirmar que una operación fue realizada, una prueba ejecutada o una restricción aplicada si no existe evidencia.
 - Ante una discrepancia entre estas instrucciones y los permisos efectivos de la sesión, informar de ella y detener la operación no permitida.
 
@@ -40,11 +40,11 @@ Cada tarea aplica el flujo SDD: `Constitución → Spec → Clarificación → P
 1. El usuario describe una necesidad y selecciona el procedimiento: proyecto nuevo, funcionalidad nueva, corrección de error o refactorización.
 2. Architect analiza el contexto disponible y prepara el plan. Si falta información esencial, pregunta antes de asumir.
 3. El usuario revisa y aprueba, modifica o rechaza el plan.
-4. El usuario debe invocar explícitamente `$developer` después de aprobar el plan. La aprobación por sí sola no autoriza a cambiar de rol ni a implementar.
+4. El usuario debe invocar explícitamente el rol Developer mediante el adaptador después de aprobar el plan. La aprobación por sí sola no autoriza a cambiar de rol ni a implementar.
 5. Developer implementa un incremento limitado, registra trazabilidad y ejecuta las pruebas adecuadas al riesgo.
-6. El usuario debe invocar explícitamente `$auditor-mentor` para iniciar la auditoría.
+6. El usuario debe invocar explícitamente el rol Auditor & Mentor mediante el adaptador para iniciar la auditoría.
 7. Auditor & Mentor revisa directamente el resultado y las evidencias.
-8. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente `$developer` para corregirlas.
+8. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador para corregirlas.
 9. Auditor vuelve a revisar los cambios y el usuario aprueba el incremento antes de continuar.
 
 No existe coordinación automática obligatoria entre los tres roles en esta primera versión.
@@ -99,18 +99,18 @@ Toda respuesta técnica debe indicar, cuando sea relevante: objetivo, decisiones
 
 Los cuatro procedimientos iniciales disponibles son: `New Project`, `New Feature`, `Bug Fix` y `Refactoring`. Sus instrucciones están en `.agents/workflows/` y se validan progresivamente mediante proyectos piloto.
 
-## 11. Uso de este archivo en Codex
+## 11. Uso de este archivo por agentes
 
-Este archivo debe permanecer en la raíz del repositorio. Codex puede cargar `AGENTS.md` como instrucciones persistentes del repositorio antes de trabajar; los archivos más cercanos al directorio de trabajo pueden añadir o precisar instrucciones. El contenido debe mantenerse centrado en reglas duraderas y no sustituye la petición concreta del usuario.
+Este archivo debe permanecer en la raíz del repositorio. Los agentes compatibles pueden cargar `AGENTS.md` como instrucciones persistentes del repositorio antes de trabajar; los archivos más cercanos al directorio de trabajo pueden añadir o precisar instrucciones. El contenido debe mantenerse centrado en reglas duraderas y no sustituye la petición concreta del usuario.
 
-La forma exacta de seleccionar roles, configurar sesiones, aplicar sandbox y aprobar operaciones depende de la superficie de Codex utilizada y de sus opciones disponibles. No se debe asumir que un nombre de archivo, carpeta o formato no documentado crea un agente o cambia sus permisos.
+La forma exacta de seleccionar roles, configurar sesiones, aplicar sandbox y aprobar operaciones depende del agente y de la superficie utilizada. No se debe asumir que un nombre de archivo, carpeta o formato no documentado crea un agente o cambia sus permisos.
 
 ## 12. Validación de esta etapa
 
 Para validar la base:
 
-1. Abrir el repositorio en VS Code con la extensión oficial de Codex.
-2. Pedir a Codex que resuma estas instrucciones y confirme que conoce el objetivo y el flujo.
+1. Abrir el repositorio en la herramienta del agente elegido.
+2. Pedir al agente que resuma estas instrucciones y confirme que conoce el objetivo y el flujo.
 3. Probar una tarea de análisis y comprobar que no modifica archivos.
 4. Probar una tarea de implementación solo en una sesión autorizada de Developer.
 5. Revisar manualmente las operaciones y evidencias de la sesión; no considerar el texto del agente como prueba de aislamiento.
@@ -127,4 +127,4 @@ Para reducir consumo y mantener el contexto relevante, cargar solo las instrucci
 
 No cargar todos los workflows, perfiles, estándares, contratos o documentos históricos por defecto. Cargar `git-github.md` y `version-control.md` solo cuando la tarea afecte a Git o GitHub. Revisar únicamente los archivos y evidencias relacionados con el objetivo actual.
 
-Los archivos de `.agents/roles/` son la fuente detallada del comportamiento de cada rol. Los `SKILL.md` deben limitarse a activar el rol y orientar la selección de contexto, evitando repetir sus reglas.
+Los archivos de `.agents/roles/` son la fuente detallada del comportamiento de cada rol. Los adaptadores deben limitarse a activar el rol y orientar la selección de contexto, evitando repetir sus reglas. Las skills específicas de una herramienta son extensiones del adaptador correspondiente.

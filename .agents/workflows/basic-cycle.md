@@ -2,31 +2,31 @@
 
 ## Propósito
 
-Definir cómo utilizar Architect, Developer y Auditor & Mentor en Codex sin coordinación automática ni selección visual de agentes.
+Definir cómo utilizar Architect, Developer y Auditor & Mentor con un agente compatible, sin coordinación automática ni selección visual obligatoria de agentes.
 
 ## Preparación
 
 1. Trabajar desde la raíz del repositorio.
 2. Confirmar que `AGENTS.md` está disponible.
-3. Confirmar que las skills del proyecto aparecen con `/skills`.
-4. Mantener el modo de permisos de Codex en **Solicitar aprobación**.
+3. Confirmar que el adaptador del agente y sus instrucciones están disponibles.
+4. Mantener el modo de permisos de la herramienta en **Solicitar aprobación**, si existe.
 5. Usar una conversación separada para cada rol cuando se requiera una frontera operativa clara.
 
 ## Selección del rol
 
-Invocar explícitamente una skill al inicio de la conversación:
+Invocar explícitamente el rol correspondiente al inicio de la conversación, utilizando el mecanismo del adaptador:
 
-- `$architect` para análisis y planificación.
-- `$developer` para implementación y verificación.
-- `$auditor-mentor` para revisión y aprendizaje.
+- `Architect` para análisis y planificación.
+- `Developer` para implementación y verificación.
+- `Auditor & Mentor` para revisión y aprendizaje.
 
-La invocación de una skill reduce la repetición de instrucciones, pero no crea permisos técnicos independientes ni garantiza aislamiento del rol.
+La invocación del rol reduce la repetición de instrucciones, pero no crea permisos técnicos independientes ni garantiza aislamiento del rol.
 
 La invocación explícita es obligatoria para cambiar de fase. La aprobación de un plan no activa Developer automáticamente y la finalización de una implementación no activa Auditor automáticamente.
 
 ## Persistencia del plan
 
-El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente `$developer`. Developer debe guardar el plan aprobado en `docs/planning/` utilizando `.agents/templates/plan.md` antes de modificar código.
+El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente el rol Developer mediante el adaptador. Developer debe guardar el plan aprobado en `docs/planning/` utilizando `.agents/templates/plan.md` antes de modificar código.
 
 No debe suponerse que una conversación nueva transmite automáticamente el contexto de otra.
 
@@ -53,7 +53,7 @@ La aceptación funcional, la decisión de cambio y la operación Git son decisio
 
 ### Fase 1 — Constitución, Spec y clarificación
 
-Iniciar una conversación con `$architect` y proporcionar la necesidad concreta.
+Iniciar una conversación con el rol Architect mediante el adaptador y proporcionar la necesidad concreta.
 
 Architect debe constituir la tarea, redactar la Spec, resolver o registrar las clarificaciones y entregar un plan. No debe modificar archivos ni ejecutar comandos.
 
@@ -70,7 +70,7 @@ No iniciar Developer con un plan no aprobado.
 
 ### Fase 3 — Tests-first e implementación
 
-Después de la aprobación, el usuario debe iniciar o cambiar explícitamente a una conversación con `$developer` y proporcionar:
+Después de la aprobación, el usuario debe iniciar o cambiar explícitamente a una conversación con el rol Developer mediante el adaptador y proporcionar:
 
 - plan aprobado;
 - alcance de la tarea;
@@ -88,7 +88,7 @@ Developer debe validar cada criterio de la Spec antes de entregar el resultado a
 
 ### Fase 5 — Auditoría
 
-Después del informe de Developer, el usuario debe iniciar o cambiar explícitamente a una conversación con `$auditor-mentor` y proporcionar:
+Después del informe de Developer, el usuario debe iniciar o cambiar explícitamente a una conversación con el rol Auditor & Mentor mediante el adaptador y proporcionar:
 
 - requisito original;
 - plan aprobado;
@@ -104,7 +104,7 @@ Auditor debe revisar directamente el repositorio y no limitarse al informe de De
 - La aceptación funcional no autoriza automáticamente un commit, push, merge u otra operación Git.
 - Si hay observaciones bajas o informativas, pueden registrarse como trabajo pendiente.
 - Si hay incidencias medias, altas o críticas, Developer debe corregir según la decisión del usuario.
-- Para corregirlas, el usuario debe volver a invocar explícitamente `$developer`.
+- Para corregirlas, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador.
 - Tras una corrección relevante, Auditor debe repetir la revisión.
 
 ## Artefactos recomendados
@@ -145,8 +145,8 @@ El agente debe detenerse y pedir decisión del usuario cuando:
 
 Usar una tarea pequeña y reversible. El objetivo de la prueba es validar el flujo, no construir todavía todo el framework:
 
-1. `$architect` prepara un plan.
+1. Architect prepara un plan mediante el adaptador.
 2. El usuario lo aprueba.
-3. `$developer` implementa un incremento pequeño.
-4. `$auditor-mentor` revisa el resultado.
+3. Developer implementa un incremento pequeño mediante el adaptador.
+4. Auditor & Mentor revisa el resultado mediante el adaptador.
 5. El usuario evalúa la utilidad del ciclo y ajusta las instrucciones.

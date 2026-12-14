@@ -21,7 +21,7 @@ Si falta información esencial, Architect debe preguntar antes de diseñar.
 
 ## Fase 1 — Análisis con Architect
 
-Invocar `$architect` y solicitar:
+Invocar el rol Architect mediante el adaptador y solicitar:
 
 1. Análisis de la funcionalidad.
 2. Revisión del código y arquitectura existentes.
@@ -43,7 +43,7 @@ El flujo normal utiliza la misma conversación. Después de la aprobación, Deve
 
 ## Fase 3 — Implementación con Developer
 
-Invocar `$developer` y proporcionar el plan aprobado.
+Invocar el rol Developer mediante el adaptador y proporcionar el plan aprobado.
 
 Developer debe:
 
@@ -60,7 +60,7 @@ Debe detenerse ante cambios arquitectónicos, dependencias nuevas o ampliaciones
 
 ## Fase 4 — Auditoría
 
-Invocar `$auditor-mentor` y proporcionar el requisito, el plan, los cambios y las evidencias.
+Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar el requisito, el plan, los cambios y las evidencias.
 
 Auditor debe comprobar directamente:
 

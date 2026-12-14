@@ -112,4 +112,4 @@
 - Observaciones:
 - Excepciones aceptadas:
 
-Este plan no autoriza cambios hasta que el usuario indique explícitamente que está aprobado y active `$developer`.
+Este plan no autoriza cambios hasta que el usuario indique explícitamente que está aprobado y active el rol Developer mediante el adaptador correspondiente.

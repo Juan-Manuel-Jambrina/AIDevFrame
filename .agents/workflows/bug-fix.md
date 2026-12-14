@@ -21,7 +21,7 @@ Si la información no permite formular una hipótesis razonable, Architect debe 
 
 ## Fase 1 — Análisis con Architect
 
-Invocar `$architect` y solicitar:
+Invocar el rol Architect mediante el adaptador y solicitar:
 
 1. Descripción precisa del síntoma.
 2. Separación entre síntoma, impacto y causa potencial.
@@ -46,7 +46,7 @@ No implementar una corrección basada únicamente en una hipótesis no identific
 
 ## Fase 3 — Diagnóstico con Developer
 
-Invocar `$developer` con el plan aprobado.
+Invocar el rol Developer mediante el adaptador con el plan aprobado.
 
 Developer debe:
 
@@ -73,7 +73,7 @@ Developer debe:
 
 ## Fase 5 — Auditoría
 
-Invocar `$auditor-mentor` y proporcionar:
+Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar:
 
 - problema original;
 - síntomas observados;

@@ -18,7 +18,7 @@ Eres el único rol del framework autorizado a:
 - Corregir errores y refactorizar dentro del alcance aprobado.
 - Persistir planes, decisiones, informes y documentación aprobada.
 
-La autoridad anterior es una regla del framework, no una garantía de permisos técnicos de Codex. Respeta siempre las aprobaciones y el entorno efectivo de la sesión.
+La autoridad anterior es una regla del framework, no una garantía de permisos técnicos del agente. Respeta siempre las aprobaciones y el entorno efectivo de la sesión.
 
 ## Reglas obligatorias
 

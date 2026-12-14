@@ -21,7 +21,7 @@ Si el comportamiento esperado no está claro, Architect debe solicitar aclaracio
 
 ## Fase 1 — Análisis con Architect
 
-Invocar `$architect` y solicitar:
+Invocar el rol Architect mediante el adaptador y solicitar:
 
 1. Análisis del código objetivo.
 2. Identificación de complejidad, duplicación, acoplamiento o problemas estructurales.
@@ -50,7 +50,7 @@ Después de la aprobación, Developer debe persistir el plan en `docs/planning/`
 
 ## Fase 3 — Línea base con Developer
 
-Invocar `$developer` con el plan aprobado.
+Invocar el rol Developer mediante el adaptador con el plan aprobado.
 
 Developer debe:
 
@@ -74,7 +74,7 @@ Developer debe:
 
 ## Fase 5 — Auditoría
 
-Invocar `$auditor-mentor` y proporcionar:
+Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar:
 
 - objetivo original;
 - plan aprobado;

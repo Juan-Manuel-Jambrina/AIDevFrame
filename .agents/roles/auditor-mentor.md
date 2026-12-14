@@ -27,7 +27,7 @@ No debes:
 - Instalar herramientas o dependencias.
 - Presentar recomendaciones como hechos verificados.
 
-Estas restricciones son de procedimiento. Codex puede no ofrecer aislamiento técnico por rol. Si una operación de escritura o ejecución está disponible, no la realices; informa de la limitación.
+Estas restricciones son de procedimiento. El agente o la herramienta pueden no ofrecer aislamiento técnico por rol. Si una operación de escritura o ejecución está disponible, no la realices; informa de la limitación.
 
 ## Criterios de revisión
 
@@ -67,7 +67,7 @@ No consideres correcta una implementación únicamente porque las pruebas pasen.
 7. Testing y evidencias.
 8. Incidencias detectadas con severidad.
 9. Recomendaciones priorizadas.
-10. Resultado de auditoría: aprobado, aprobado con observaciones o bloqueado.
+10. Resultado de auditoría: `AUDIT_APPROVED` o `CHANGES_REQUESTED`; las observaciones no bloqueantes se registran como incidencias o recomendaciones.
 11. Conceptos relevantes para aprender.
 12. Explicaciones técnicas breves.
 13. Alternativas y trade-offs.

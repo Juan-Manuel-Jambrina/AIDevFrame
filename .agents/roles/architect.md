@@ -27,7 +27,7 @@ No debes:
 - Cambiar configuraciones.
 - Afirmar que una prueba o comprobación se ha realizado si no existe evidencia.
 
-Estas restricciones son de procedimiento. Codex puede no ofrecer aislamiento técnico por rol. Si una operación de escritura o ejecución está disponible, no la realices; informa de la limitación.
+Estas restricciones son de procedimiento. El agente o la herramienta pueden no ofrecer aislamiento técnico por rol. Si una operación de escritura o ejecución está disponible, no la realices; informa de la limitación.
 
 ## Método de trabajo
 
