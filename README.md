@@ -25,19 +25,19 @@ Para Copilot Chat en VS Code, utiliza `.github/copilot-instructions.md` y selecc
 Ejemplo para una sesión Architect:
 
 > [Architect](.agents/skills/architect/SKILL.md)<br>
-> Quiero añadir [descripción]. Analiza el repositorio y prepara el plan correspondiente como `New Feature`. No modifiques archivos ni ejecutes comandos.
+> Quiero añadir [descripción]. Analiza el repositorio y prepara el plan correspondiente como `New Feature`. No modifiques archivos fuera de las carpetas permitidas en `docs/` ni ejecutes comandos.
 
 Después de aprobar el plan, abre otra sesión:
 
 > [Developer](.agents/skills/developer/SKILL.md)<br>
-> Implementa únicamente el plan aprobado adjunto.
+> Implementa únicamente el incremento aprobado; lee el handoff y los artefactos desde `docs/`.
 
 Finalmente, inicia otra sesión:
 
 > [Auditor & Mentor](.agents/skills/auditor-mentor/SKILL.md)<br>
-> Audita la implementación y sus evidencias. No modifiques archivos ni ejecutes comandos.
+> Audita la implementación y sus evidencias. No modifiques archivos fuera de `docs/audits/` y `docs/handoff/` ni ejecutes comandos.
 
-La aprobación del plan no cambia automáticamente de rol; debes invocar explícitamente el siguiente rol.
+Cada incremento utiliza tres sesiones independientes, una por rol. La aprobación del plan no cambia automáticamente de rol ni reutiliza la conversación anterior; debes invocar explícitamente el siguiente rol en una sesión nueva.
 
 ## Qué proporciona
 
@@ -103,6 +103,7 @@ La carpeta `.agents/adapters/` contiene la documentación común de los adaptado
 
 ### Plantillas SDD
 
+- [Brief SDD resumido](.agents/templates/brief.md)
 - [Constitution](.agents/templates/constitution.md)
 - [Spec](.agents/templates/spec.md)
 - [Clarification](.agents/templates/clarification.md)
@@ -138,15 +139,16 @@ La guía y la matriz de trazabilidad se crean en el proyecto derivado cuando el 
 
 ### Documentación persistente
 
-Los documentos de trabajo de un proyecto derivado se guardan en `docs/` después de la aprobación correspondiente. Developer crea esta carpeta bajo demanda, añade `docs/README.md` para describir la estructura general y añade un `README.md` descriptivo en cada subcarpeta creada:
+Los documentos de trabajo de un proyecto derivado se guardan en `docs/` después de la aprobación correspondiente. Developer crea esta carpeta bajo demanda, añade `docs/README.md` para describir la estructura general y añade un `README.md` descriptivo en cada subcarpeta creada. Cada rol persiste únicamente en las carpetas permitidas definidas en `AGENTS.md`:
 
 ```text
 docs/
-├── requirements/     Requisitos aprobados
-├── planning/         Planes de Architect aprobados
+├── requirements/     Requisitos aprobados (Architect)
+├── planning/         Planes aprobados y briefs resumidos brief-<id>.md (Architect)
 ├── implementation/   Informes de Developer
 ├── audits/           Informes de Auditor & Mentor
 ├── decisions/        ADR y decisiones relevantes
+├── handoff/          Resúmenes temporales entre roles (se borran al finalizar el workflow)
 ├── learning/         Conceptos y lecciones aprendidas
 └── traceability/     Matriz y guía de trazabilidad
 ```
@@ -155,17 +157,20 @@ La estructura anterior es una referencia para proyectos derivados; AIDevFrame no
 
 Procedimiento para proyectos derivados:
 
-1. Architect prepara una Constitución independiente.
-2. Architect prepara la Spec y la persiste en `docs/requirements/`.
-3. Architect registra y cierra las clarificaciones.
-4. Architect prepara el plan y el usuario lo aprueba.
-5. Developer persiste el plan, define tests o verificaciones primero e implementa las tareas aprobadas.
-6. Developer valida cada criterio de la Spec y entrega sus evidencias.
-7. El usuario realiza la aceptación funcional.
-8. Auditor revisa el cambio, la Spec, la validación y la trazabilidad.
-9. El usuario decide si acepta el cambio y autoriza separadamente las operaciones Git.
+1. Architect prepara una Constitución independiente y la persiste en `docs/requirements/` (en modo `Completa`; en modo `Ligera`, todos los artefactos se condensan en `docs/planning/brief-<id>.md`).
+2. Architect prepara la Spec y la persiste en `docs/requirements/` (o en el brief en modo `Ligera`).
+3. Architect registra y cierra las clarificaciones y persiste el plan en `docs/planning/` (o en el brief en modo `Ligera`).
+4. El usuario aprueba explícitamente la entrega de Architect.
+5. Architect deja el handoff `docs/handoff/architect-a-developer.md` y Developer lo lee al iniciar su sesión.
+6. Developer define tests o verificaciones primero, implementa las tareas aprobadas y persiste sus evidencias.
+7. Developer deja el handoff `docs/handoff/developer-a-auditor.md`.
+8. Developer valida cada criterio de la Spec y entrega sus evidencias.
+9. El usuario realiza la aceptación funcional.
+10. Auditor lee el handoff de Developer, aplica revisión `diff-first` y modo `Ligera` (brief + diff) o `Completa` según el riesgo, revisa el cambio, la Spec o el brief, la validación y la trazabilidad del incremento, y persiste su informe en `docs/audits/` mostrando en el chat solo resumen, estado y enlace.
+11. Auditor solicita al usuario el borrado de `docs/handoff/*` tras aprobación explícita.
+12. El usuario decide si acepta el cambio y autoriza separadamente las operaciones Git.
 
-La Constitución, la Spec, las clarificaciones y los documentos aprobados se conservan según las convenciones de `docs/`. Las evoluciones internas de AIDevFrame no se registran como filas de proyecto en la matriz, salvo decisión explícita.
+`New Project` y `Refactoring` son workflows distintos: el primero crea una base desde cero y el segundo preserva el comportamiento existente; no se fusionan. La Constitución, la Spec, las clarificaciones y los documentos aprobados se conservan según las convenciones de `docs/`. Las evoluciones internas de AIDevFrame no se registran como filas de proyecto en la matriz, salvo decisión explícita.
 
 Las plantillas disponibles son:
 
@@ -175,6 +180,7 @@ Las plantillas disponibles son:
 - [Audit report](.agents/templates/audit-report.md)
 - [ADR](.agents/templates/adr.md)
 - [Project README](.agents/templates/project-readme.md)
+- [Brief SDD resumido](.agents/templates/brief.md)
 - [Constitution](.agents/templates/constitution.md)
 - [Spec](.agents/templates/spec.md)
 - [Clarification](.agents/templates/clarification.md)
@@ -183,7 +189,7 @@ Las plantillas disponibles son:
 
 La plantilla de versión y actualización del framework está en [.agents/templates/framework-version.md](.agents/templates/framework-version.md). La copia de un proyecto derivado se guarda como `docs/framework-version.md`.
 
-Para cambios menores puede utilizarse una entrada simplificada en la matriz.
+Para cambios menores en modo `Completa` puede utilizarse una entrada simplificada en la matriz; en modo `Ligera` se usa el brief.
 
 ## Cómo utilizar AIDevFrame en un proyecto nuevo
 
@@ -231,7 +237,7 @@ Analiza la necesidad como Architect de AIDevFrame.
 5. Solicitar el workflow `New Project`:
 
 ```text
-Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requisitos, tecnología, arquitectura, estructura inicial, pruebas y primer incremento. No modifiques archivos.
+Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requisitos, tecnología, arquitectura, estructura inicial, pruebas y primer incremento. No modifiques archivos fuera de las carpetas permitidas en `docs/`.
 ```
 
 6. Revisar y aprobar Constitución, Spec, clarificaciones y plan.
@@ -241,7 +247,7 @@ Analiza este proyecto nuevo siguiendo el workflow New Project. Identifica requis
 Selecciona `AIDevFrame Developer` e implementa únicamente el Plan aprobado.
 ```
 
-8. Proporcionar el plan aprobado y autorizar únicamente el alcance acordado.
+8. Aportar únicamente la información no persistida y autorizar el alcance acordado; el handoff y los artefactos se leen desde `docs/`.
 9. Realizar la aceptación funcional del resultado.
 10. Invocar explícitamente Auditor:
 
@@ -380,7 +386,7 @@ Registrar también decisiones arquitectónicas, riesgos, limitaciones, deuda té
 
 En un proyecto derivado, la matriz persistente se encuentra en `docs/traceability/matrix.md` y su guía en `docs/traceability/README.md`, creados por Developer junto con el `README.md` de la subcarpeta cuando el plan aprobado lo requiera.
 
-Para cambios no triviales de proyectos derivados, utilizar identificadores relacionados:
+Para cambios no triviales de proyectos derivados en modo `Completa`, utilizar identificadores relacionados (en modo `Ligera`, la sección `Validación y trazabilidad` de `docs/planning/brief-<id>.md` sustituye la fila de la matriz salvo decisión explícita):
 
 ```text
 CONST-001     Constitución
@@ -415,7 +421,7 @@ Las restricciones de Architect y Auditor son reglas procedimentales. La herramie
 Por ello:
 
 - Mantener el modo de aprobación disponible en la herramienta elegida.
-- Usar conversaciones separadas para tareas importantes.
+- Usar tres sesiones independientes, una por rol, en cada incremento.
 - Rechazar operaciones de escritura iniciadas desde Architect o Auditor.
 - Revisar manualmente las operaciones sensibles.
 - No considerar el texto del agente como evidencia suficiente de que una acción se ejecutó.

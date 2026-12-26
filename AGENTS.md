@@ -25,30 +25,35 @@ Como comprobación inicial recomendada, el usuario puede pedir al agente que con
 
 El marco define tres roles independientes, seleccionados manualmente por el usuario:
 
+- **Architect:** análisis, requisitos, arquitectura y planificación.
+- **Developer:** implementación, pruebas, validación y evidencias.
+- **Auditor & Mentor:** auditoría independiente y aprendizaje.
+
 Los detalles de responsabilidad, método de trabajo y formato de salida de cada rol son la fuente de verdad en `.agents/roles/`. Las skills solo activan el rol y orientan la carga selectiva de ese contexto; no sustituyen sus instrucciones.
 
 ## 4. Límites operativos
 
-- Architect y Auditor & Mentor son roles de solo lectura por diseño del procedimiento: no deben crear, modificar o eliminar archivos ni ejecutar comandos.
-- Developer es el único rol autorizado por este marco para escribir archivos, ejecutar comandos, instalar dependencias autorizadas y ejecutar pruebas.
-- Estas restricciones son instrucciones de comportamiento, no una garantía técnica de permisos. La interfaz o sesión del agente debe configurarse por separado con el modo de sandbox/aprobación disponible; si la herramienta no ofrece una separación por agente, el usuario debe iniciar sesiones separadas y considerar que Architect/Auditor no están técnicamente aislados.
+- Architect puede crear, modificar y eliminar archivos únicamente en `docs/requirements/`, `docs/planning/` y `docs/handoff/` (cuando existan en proyectos derivados). Auditor & Mentor puede crear, modificar y eliminar archivos únicamente en `docs/audits/` y `docs/handoff/` (cuando existan en proyectos derivados). Ambos roles no pueden ejecutar comandos, scripts, pruebas o compilaciones.
+- Developer es el único rol autorizado por este marco para escribir archivos en cualquier ubicación, ejecutar comandos, instalar dependencias autorizadas y ejecutar pruebas.
+- **Tres sesiones independientes por incremento:** el usuario debe abrir una sesión distinta para Architect, Developer y Auditor & Mentor, incluso si la herramienta permite cambiar de agente o de rol dentro de una conversación. El traspaso se realiza mediante los artefactos aprobados y los handoffs persistidos, no mediante el historial de la sesión anterior.
+- Estas restricciones son instrucciones de comportamiento, no una garantía técnica de permisos. La interfaz o sesión del agente debe configurarse por separado con el modo de sandbox/aprobación disponible; sin separación técnica de permisos, Architect y Auditor no están aislados y el usuario debe supervisar sus operaciones.
 - Nunca afirmar que una operación fue realizada, una prueba ejecutada o una restricción aplicada si no existe evidencia.
 - Ante una discrepancia entre estas instrucciones y los permisos efectivos de la sesión, informar de ella y detener la operación no permitida.
 
 ## 5. Flujo semiautomático
 
-Cada tarea aplica el flujo SDD: `Constitución → Spec → Clarificación → Plan → Tareas → Tests-first → Implementación → Validación → Aceptación funcional → Auditoría → Decisión de cambio → Operación Git autorizada`. La Constitución es independiente y la Spec siempre se persiste. La aceptación funcional, la decisión de cambio y las operaciones Git son gates distintos.
+Cada tarea aplica el flujo SDD: `Constitución → Spec → Clarificación → Plan → Tareas → Tests-first → Implementación → Validación → Aceptación funcional → Auditoría → Decisión de cambio → Operación Git autorizada`. La Constitución es independiente y la Spec siempre se persiste; en el **modo Ligera (SDD resumido)**, Constitución, Spec, Clarificación y Plan se condensan en un único artefacto `docs/planning/brief-<id>.md` sin perder las fases ni la trazabilidad. La aceptación funcional, la decisión de cambio y las operaciones Git son gates distintos.
 
 1. El usuario describe una necesidad y selecciona el procedimiento: proyecto nuevo, funcionalidad nueva, corrección de error o refactorización.
 2. Architect analiza el contexto disponible y prepara el plan. Si falta información esencial, pregunta antes de asumir.
 3. El usuario revisa y aprueba, modifica o rechaza el plan.
-4. El usuario debe invocar explícitamente el rol Developer mediante el adaptador después de aprobar el plan. La aprobación por sí sola no autoriza a cambiar de rol ni a implementar.
+4. El usuario debe invocar explícitamente el rol Developer en una sesión nueva mediante el adaptador después de aprobar el plan. La aprobación por sí sola no autoriza a cambiar de rol ni a implementar.
 5. Developer implementa un incremento limitado, registra trazabilidad y ejecuta las pruebas adecuadas al riesgo.
 6. El usuario realiza la aceptación funcional y confirma si el resultado cumple la Spec.
-7. El usuario debe invocar explícitamente el rol Auditor & Mentor mediante el adaptador para iniciar la auditoría.
+7. El usuario debe invocar explícitamente el rol Auditor & Mentor en una sesión nueva mediante el adaptador para iniciar la auditoría.
 8. Auditor & Mentor revisa directamente el resultado y las evidencias.
-9. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador para corregirlas.
-10. Tras una corrección relevante, Auditor vuelve a revisar los cambios.
+9. Si hay incidencias bloqueantes, el usuario debe volver a invocar explícitamente el rol Developer en una sesión nueva mediante el adaptador para corregirlas.
+10. Tras una corrección relevante, Auditor vuelve a revisar los cambios en una sesión nueva.
 11. Después de una auditoría aprobada, el usuario toma la decisión de cambio.
 
 No existe coordinación automática obligatoria entre los tres roles en esta primera versión.
@@ -73,11 +78,11 @@ Cuando exista documentación persistente, relacionar explícitamente:
 
 `Constitución → Spec → Clarificación → Plan → Tarea → Test → Cambio implementado → Validación → Aceptación → Auditoría → Decisión de cambio → Evidencia Git`
 
-Registrar también decisiones arquitectónicas (ADR cuando aporte valor), riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas. Architect y Auditor pueden proponer contenido; Developer lo persiste después de la aprobación correspondiente.
+Registrar también decisiones arquitectónicas (ADR cuando aporte valor), riesgos, limitaciones, deuda técnica, incidencias y lecciones aprendidas. Architect persiste sus documentos en `docs/requirements/`, `docs/planning/` y `docs/handoff/`; Developer persiste el resto de la documentación aprobada; Auditor & Mentor persiste su informe en `docs/audits/`. Cada entrega requiere aprobación explícita del usuario.
 
-Para cambios no triviales de proyectos derivados, Developer debe mantener `docs/traceability/matrix.md`. La evolución interna del repositorio AIDevFrame no se registra como una fila de proyecto en esa matriz, salvo que se decida expresamente lo contrario. Auditor debe revisar la matriz cuando aplique y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
+Para cambios no triviales de proyectos derivados en modo `Completa`, Developer debe mantener `docs/traceability/matrix.md`. En modo `Ligera`, la sección `Validación y trazabilidad` de `docs/planning/brief-<id>.md` sustituye la fila de la matriz salvo decisión explícita del usuario. La evolución interna del repositorio AIDevFrame no se registra como una fila de proyecto en esa matriz, salvo que se decida expresamente lo contrario. Auditor debe revisar la matriz o el brief según el modo y señalar relaciones ausentes o no verificables. La matriz es semiautomática: no sustituye la aprobación humana ni la evidencia real.
 
-En proyectos derivados, la documentación persistente se crea bajo demanda en `docs/`: `requirements/`, `planning/`, `implementation/`, `audits/`, `decisions/`, `learning/` y `traceability/`, según aplique. Developer crea `docs/` y solo las subcarpetas necesarias como parte del plan aprobado; al crear `docs/` debe añadir `docs/README.md` para explicar la estructura general y, al crear cada subcarpeta, debe añadir también un `README.md` que explique su propósito, el contenido esperado y sus convenciones. Architect y Auditor pueden proponer contenido en sus respuestas; Developer lo persiste después de la aprobación correspondiente. AIDevFrame no mantiene aquí artefactos de tareas propias ni una matriz de su evolución interna.
+En proyectos derivados, la documentación persistente se crea bajo demanda en `docs/`: `requirements/`, `planning/`, `implementation/`, `audits/`, `decisions/`, `learning/`, `handoff/` y `traceability/`, según aplique. Developer crea `docs/` y solo las subcarpetas necesarias como parte del plan aprobado; al crear `docs/` debe añadir `docs/README.md` para explicar la estructura general y, al crear cada subcarpeta, debe añadir también un `README.md` que explique su propósito, el contenido esperado y sus convenciones. Cada rol persiste únicamente en las carpetas permitidas según la sección 14. AIDevFrame no mantiene aquí artefactos de tareas propias ni una matriz de su evolución interna.
 
 Las decisiones arquitectónicas relevantes deben utilizar `.agents/templates/adr.md`. Los proyectos derivados pueden utilizar `.agents/templates/project-readme.md` y `.agents/templates/framework-version.md`; cuando proceda, Developer copiará esta última como `docs/framework-version.md`. Las actualizaciones del framework se realizan manualmente, comparando cambios y preservando personalizaciones locales.
 
@@ -115,11 +120,11 @@ Para validar la base:
 
 1. Abrir el repositorio en la herramienta del agente elegido.
 2. Pedir al agente que resuma estas instrucciones y confirme que conoce el objetivo y el flujo.
-3. Probar una tarea de análisis y comprobar que no modifica archivos.
+3. Probar una tarea de análisis y comprobar que no modifica archivos fuera de las carpetas permitidas en `docs/`.
 4. Probar una tarea de implementación solo en una sesión autorizada de Developer.
 5. Revisar manualmente las operaciones y evidencias de la sesión; no considerar el texto del agente como prueba de aislamiento.
 
-Si una prueba revela que la extensión permite escribir o ejecutar desde un rol que debía ser de solo lectura, el diseño debe adaptarse antes de declarar segura la separación.
+Si una prueba revela que la extensión permite escribir o ejecutar desde un rol fuera de las carpetas permitidas en `docs/`, el diseño debe adaptarse antes de declarar segura la separación.
 
 ## 13. Carga selectiva de contexto
 
@@ -131,4 +136,36 @@ Para reducir consumo y mantener el contexto relevante, cargar solo las instrucci
 
 No cargar todos los workflows, perfiles, estándares, contratos o documentos históricos por defecto. Cargar `git-github.md` y `version-control.md` solo cuando la tarea afecte a Git o GitHub. Revisar únicamente los archivos y evidencias relacionados con el objetivo actual.
 
+Auditor & Mentor no requiere que el usuario reenvíe en el prompt artefactos ya persistidos en `docs/`: los lee desde disco después del handoff, con revisión `diff-first` y modo `Ligera` o `Completa` según el riesgo del incremento (`.agents/roles/auditor-mentor.md`).
+
 Los archivos de `.agents/roles/` son la fuente detallada del comportamiento de cada rol. Los adaptadores deben limitarse a activar el rol y orientar la selección de contexto, evitando repetir sus reglas. Las skills específicas de una herramienta son extensiones del adaptador correspondiente.
+
+## 14. Handoff entre roles y persistencia condicionada en `docs/`
+
+Cuando el proyecto utiliza una carpeta `docs/` en proyectos derivados, los roles siguen estas reglas de persistencia y handoff:
+
+- **Architect** puede persistir en `docs/requirements/`, `docs/planning/` y `docs/handoff/`. Antes de finalizar, debe dejar el archivo de handoff `docs/handoff/architect-a-developer.md` para el rol Developer.
+- **Developer** puede persistir en cualquier ubicación de `docs/` y en el código fuente. Al iniciar una sesión, debe leer primero `docs/handoff/architect-a-developer.md` si existe. Antes de entregar a Auditor, debe dejar el archivo de handoff `docs/handoff/developer-a-auditor.md`.
+- **Auditor & Mentor** puede persistir en `docs/audits/` y `docs/handoff/`. Al iniciar una sesión, debe leer primero `docs/handoff/developer-a-auditor.md` si existe.
+
+Los archivos de handoff en `docs/handoff/` se mantienen hasta finalizar el workflow o incremento. El último rol debe solicitar al usuario el borrado de `docs/handoff/*` tras aprobación explícita. El borrado se ejecuta tras esa aprobación.
+
+Si no existe un archivo de handoff previo (por ejemplo, Architect es el primer rol del flujo), el rol activo continúa sin handoff previo.
+
+### Formato de los archivos de handoff
+
+Los archivos `docs/handoff/architect-a-developer.md` y `docs/handoff/developer-a-auditor.md` usan esta convención de secciones:
+
+- `Flujo`: procedimiento, rol de origen y rol destino.
+- `Qué hizo el rol anterior`: alcance ejecutado y artefactos persistidos o entregados.
+- `Contexto para el siguiente rol`: decisiones, restricciones, supuestos y evidencias relevantes.
+- `Próximos pasos esperados`: acciones o gate siguiente que debe realizar el rol destino.
+- `Aprobación`: estado de aprobación del usuario y operaciones que quedan pendientes de autorización explícita.
+
+En modo `Ligera`, el único artefacto de contexto del incremento es `docs/planning/brief-<id>.md` (donde `<id>` identifica el incremento), con las secciones `Constitución resumida`, `Spec resumida`, `Clarificaciones y supuestos`, `Plan y tareas`, `Validación y trazabilidad` y `Aprobación`, siguiendo `.agents/templates/brief.md`. Architect lo crea tras aprobación, Developer actualiza las dos últimas secciones y los handoffs referencian su ruta en `Contexto para el siguiente rol`. En modo `Completa` se mantienen los artefactos separados en `docs/requirements/` y `docs/planning/`.
+
+### Salidas por pantalla y documentos persistidos
+
+- Si un documento ya existe en disco, el agente debe mostrar solo el enlace al archivo en el chat, no copiar el contenido completo por pantalla.
+- Tras persistir un informe o handoff, mostrar en el chat únicamente un resumen breve, el estado relevante y el enlace al archivo, sin repetir su contenido completo.
+- Si el documento aún no existe y requiere revisión conjunta con el usuario antes de guardarse, se puede mostrar el contenido por pantalla para su validación.

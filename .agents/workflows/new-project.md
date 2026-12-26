@@ -42,13 +42,13 @@ La arquitectura debe ser proporcional al alcance y no imponer el mismo patrón a
 
 El usuario revisa y aprueba el alcance, la tecnología, la arquitectura y el primer incremento.
 
-Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar.
+Este workflow usa modo `Completa` de forma obligatoria por crear una base desde cero; no aplica el brief resumido. Tras la aprobación explícita, Architect persiste la Constitución y la Spec en `docs/requirements/` y el plan en `docs/planning/` utilizando `.agents/templates/plan.md`, y deja el handoff `docs/handoff/architect-a-developer.md`. Developer crea `docs/` y las subcarpetas necesarias si no existen, añade sus `README.md` y lee el handoff al iniciar su sesión.
 
 No iniciar una implementación completa sin dividir el proyecto en incrementos revisables.
 
 ## Fase 3 — Fundación del proyecto con Developer
 
-Invocar el rol Developer mediante el adaptador con el plan aprobado.
+Invocar el rol Developer en una sesión nueva mediante el adaptador y aportar únicamente la información que no esté persistida en `docs/`; Developer lee primero el handoff y después el plan aprobado desde disco.
 
 Developer debe:
 
@@ -65,17 +65,9 @@ No añadir infraestructura, abstracciones o automatización futura sin necesidad
 
 ## Fase 4 — Auditoría de la base
 
-Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar:
+Developer deja el handoff `docs/handoff/developer-a-auditor.md` antes de entregar el resultado. Abrir una sesión nueva e invocar el rol Auditor & Mentor mediante el adaptador, aportando únicamente la información que no esté persistida en `docs/`.
 
-- requisitos iniciales;
-- plan aprobado;
-- decisiones tecnológicas;
-- estructura creada;
-- dependencias añadidas;
-- configuración;
-- pruebas ejecutadas y resultados.
-
-Auditor debe revisar directamente:
+Auditor lee primero el handoff si existe y después los artefactos aprobados desde disco, aplica revisión `diff-first` y modo `Completa` por tratarse de una base nueva, y revisa directamente:
 
 - adecuación de la arquitectura al problema;
 - coherencia de la estructura;
@@ -84,6 +76,8 @@ Auditor debe revisar directamente:
 - calidad de las pruebas iniciales;
 - mantenibilidad y posibilidad de evolución;
 - ausencia de sobreingeniería.
+
+Tras la aprobación del usuario, persiste su informe en `docs/audits/`, muestra en el chat solo resumen breve, estado y enlace, y solicita el borrado de `docs/handoff/*`.
 
 ## Fase 5 — Evolución incremental
 

@@ -29,10 +29,10 @@
 3. Seleccionar `AIDevFrame Architect` en el selector de agentes.
 4. Proporcionar la necesidad.
 5. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
-6. Seleccionar manualmente `AIDevFrame Developer` y proporcionar el Plan aprobado.
+6. Abrir una sesión nueva, seleccionar manualmente `AIDevFrame Developer` y proporcionar únicamente la información no persistida; el handoff y los artefactos se leen desde `docs/`.
 7. Revisar tests, implementación y validación.
 8. Aprobar funcionalmente el resultado.
-9. Seleccionar manualmente `AIDevFrame Auditor & Mentor` y proporcionar sus evidencias.
+9. Abrir una sesión nueva, seleccionar manualmente `AIDevFrame Auditor & Mentor` y proporcionar únicamente la información no persistida.
 10. Decidir el cambio después de una auditoría aprobada.
 11. Autorizar Git separadamente.
 
@@ -42,10 +42,12 @@ Si la superficie de Copilot no muestra custom agents, utilizar los prompts de `.
 
 ## Capacidades y límites
 
-- Las transiciones entre roles son manuales.
+- El flujo requiere tres sesiones independientes, una por rol, con transiciones manuales.
+- Los custom agents declaran: Architect `[read, search, edit]`, Developer `[read, search, edit, execute]` y Auditor `[read, search, edit]`. Estas declaraciones no acotan `edit` a carpetas específicas y no garantizan aislamiento técnico.
 - Los prompts no crean permisos ni aislamiento técnico.
-- El usuario debe comprobar la configuración efectiva de VS Code y Copilot Chat.
-- No se asume que Copilot ejecute comandos, modifique archivos o respete una frontera de rol sin evidencia.
+- En la evidencia disponible de una sesión Developer previa, Copilot Chat permitió terminal/Git; no se verificó una ejecución equivalente para Architect o Auditor ni el aislamiento runtime entre roles.
+- La configuración efectiva de VS Code/Copilot Chat no ha sido auditada mediante una matriz runtime independiente en esta sesión; el usuario debe conservarla como no verificada hasta aportar esa evidencia.
+- No se puede asumir que Copilot ejecute comandos, modifique archivos o respete una frontera de rol solo por el frontmatter o el texto del agente.
 - La continuidad entre agentes futuros depende de los artefactos persistentes, no del historial de Chat.
 
 ## Nivel de compatibilidad

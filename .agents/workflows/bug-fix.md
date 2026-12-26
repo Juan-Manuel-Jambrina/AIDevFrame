@@ -34,19 +34,19 @@ Invocar el rol Architect mediante el adaptador y solicitar:
 9. Pruebas de regresión necesarias.
 10. Criterios de aceptación.
 
-Architect no modifica archivos ni ejecuta comandos.
+Architect no modifica archivos fuera de las carpetas permitidas en `docs/` ni ejecuta comandos.
 
 ## Fase 2 — Aprobación y persistencia
 
 El usuario revisa el diagnóstico y el plan. Puede aprobarlo, pedir más investigación, solicitar alternativas o rechazarlo.
 
-Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar.
+Por defecto este workflow usa modo `Ligera` (SDD resumido en `docs/planning/brief-<id>.md`); pasa a `Completa` si el diagnóstico implica cambios arquitectónicos o de seguridad. Tras la aprobación explícita, Architect persiste el brief en modo `Ligera` o el plan en `docs/planning/` utilizando `.agents/templates/plan.md` en modo `Completa`, y deja el handoff `docs/handoff/architect-a-developer.md`. Developer crea `docs/` y las subcarpetas necesarias si no existen, añade sus `README.md` y lee el handoff al iniciar su sesión.
 
 No implementar una corrección basada únicamente en una hipótesis no identificada como tal.
 
 ## Fase 3 — Diagnóstico con Developer
 
-Invocar el rol Developer mediante el adaptador con el plan aprobado.
+Invocar el rol Developer en una sesión nueva mediante el adaptador y aportar únicamente la información que no esté persistida en `docs/`; Developer lee primero el handoff y después el brief (modo `Ligera`) o el plan aprobado (modo `Completa`) desde disco.
 
 Developer debe:
 
@@ -73,23 +73,17 @@ Developer debe:
 
 ## Fase 5 — Auditoría
 
-Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar:
+Developer deja el handoff `docs/handoff/developer-a-auditor.md` antes de entregar el resultado. Abrir una sesión nueva e invocar el rol Auditor & Mentor mediante el adaptador, aportando únicamente la información que no esté persistida en `docs/`.
 
-- problema original;
-- síntomas observados;
-- causa raíz propuesta y evidencia;
-- plan aprobado;
-- cambios realizados;
-- pruebas de reproducción y regresión;
-- limitaciones del diagnóstico.
-
-Auditor debe comprobar directamente que:
+Auditor lee primero el handoff si existe y después el brief (modo `Ligera`) o los artefactos aprobados (modo `Completa`) desde disco, aplica revisión `diff-first` y modo `Ligera` o `Completa` según el riesgo, y comprueba directamente que:
 
 - la corrección aborda la causa raíz;
 - el síntoma esperado desaparece;
 - no se introducen regresiones evidentes;
 - las pruebas cubren el defecto;
 - el cambio mantiene la arquitectura y el alcance aprobados.
+
+Tras la aprobación del usuario, persiste su informe en `docs/audits/`, muestra en el chat solo resumen breve, estado y enlace, y solicita el borrado de `docs/handoff/*`.
 
 ## Quality gates
 

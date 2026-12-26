@@ -28,14 +28,14 @@ VS Code proporciona el workspace y la terminal integrada. OpenCode carga la conf
 4. Abrir el selector de agentes de OpenCode y seleccionar manualmente el agente primario `architect` (normalmente mediante `Tab`/`Shift+Tab` o el comando `/agents`, según la versión).
 5. Confirmar en la interfaz que el agente seleccionado es `architect` antes de enviar el prompt. Activar la skill `architect` o escribir "actúa como Architect" no selecciona este agente ni aplica sus permisos.
 6. Revisar y aprobar Constitución, Spec, Clarificaciones y Plan.
-7. Seleccionar manualmente `developer` y proporcionar el Plan aprobado.
+7. Abrir una sesión nueva, seleccionar manualmente `developer` y proporcionar únicamente la información no persistida.
 8. Revisar tests, implementación y validación.
 9. Aprobar funcionalmente el resultado antes de iniciar la auditoría.
-10. Seleccionar manualmente `auditor` y proporcionar sus evidencias.
+10. Abrir una sesión nueva, seleccionar manualmente `auditor` y proporcionar únicamente la información no persistida.
 11. Tomar la decisión de cambio después de una auditoría aprobada.
 12. Autorizar Git por separado.
 
-La selección se realiza en OpenCode, no en el selector de agentes de VS Code.
+La selección se realiza en OpenCode, no en el selector de agentes de VS Code. Cada rol se ejecuta en una sesión independiente; no se reutiliza la conversación anterior.
 
 La etiqueta textual del modelo o una respuesta que diga "Architect" no constituye evidencia de que el agente `architect` esté seleccionado.
 
@@ -44,10 +44,11 @@ En el piloto de validación, si `architect` o `auditor` muestran o utilizan una 
 ## Capacidades y límites
 
 - Las transiciones entre roles son manuales.
-- Architect y Auditor tienen edición, shell y subagentes denegados en sus archivos de agente.
-- Developer solicita aprobación para edición y shell.
+- Los archivos `.opencode/agents/*.md` declaran estos permisos: Architect y Auditor tienen `edit: ask`, `shell: deny` y `subagent: deny`; Developer tiene `edit: ask`, `shell: ask` y `subagent: deny`. Los permisos aplican a recursos `*`; no están acotados por carpetas de `docs/`.
+- La restricción procedimental por carpetas de [AGENTS.md](../../AGENTS.md) no es una frontera técnica de estos permisos Markdown.
+- La configuración efectiva instalada no ha sido verificada en esta sesión. Debe confirmarse en la versión de OpenCode utilizada antes de afirmar aislamiento o que una acción fue denegada.
 - No se fija `default_agent` para evitar activar una fase implícitamente.
-- Los permisos documentales no sustituyen la configuración efectiva de OpenCode.
+- Estos permisos declarados no sustituyen la configuración efectiva de OpenCode.
 - La continuidad entre agentes depende de los artefactos persistentes, no del historial de sesión.
 - La sintaxis y los permisos deben validarse con la versión instalada de OpenCode.
 
@@ -61,7 +62,7 @@ El piloto aislado desde VS Code se completó y fue validado con resultado `AUDIT
 
 - OpenCode descubrió `AGENTS.md` y los tres agentes Markdown.
 - La selección de `architect`, `developer` y `auditor` se realizó manualmente.
-- Architect y Auditor trabajaron en modo de solo lectura; Developer ejecutó la implementación autorizada.
+- Architect y Auditor trabajaron en modo de solo lectura (evidencia histórica del piloto; la configuración vigente está descrita en «Capacidades y límites»); Developer ejecutó la implementación autorizada.
 - Se demostró tests-first: línea base roja, implementación y cinco pruebas finales superadas.
 - Se limpiaron `__pycache__`, `*.pyc` y `*.pyo` del piloto.
 - La auditoría, la aceptación funcional y la decisión de cambio quedaron aprobadas como gates separados.
