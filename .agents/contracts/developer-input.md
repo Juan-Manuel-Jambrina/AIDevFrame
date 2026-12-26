@@ -9,15 +9,18 @@
 
 ## Objetivo aprobado
 
-<!-- Copiar sin reinterpretar el objetivo. -->
+<!-- Resumir el objetivo aprobado sin reinterpretarlo; el detalle se lee desde los artefactos. -->
 
-## SDD aprobado
+## Entrada desde artefactos persistentes
 
-- Constitución:
-- Spec:
-- Estado de clarificación: `CLARIFIED` / `PARTIALLY_CLARIFIED`
+- Handoff leído: `docs/handoff/architect-a-developer.md`
+- Modo: `Ligera` / `Completa`
+- Contexto leído desde disco: `docs/planning/brief-<id>.md` (modo `Ligera`) / `docs/requirements/` y `docs/planning/` (modo `Completa`)
+- Información no persistida aportada por el usuario:
 
 ## Alcance
+
+<!-- Completar a partir del brief o los artefactos aprobados; no reenviar su contenido en el prompt. -->
 
 ### Incluido
 
@@ -48,4 +51,4 @@
 - Regresión:
 - Excepciones justificadas:
 
-Developer debe detenerse ante cambios arquitectónicos, ampliaciones de alcance o dependencias no aprobadas.
+Developer lee el handoff y los artefactos aprobados desde disco sin pedir al usuario que los reenvíe, y debe detenerse ante cambios arquitectónicos, ampliaciones de alcance o dependencias no aprobadas.

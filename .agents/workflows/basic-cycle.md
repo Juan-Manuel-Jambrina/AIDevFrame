@@ -10,7 +10,7 @@ Definir cómo utilizar Architect, Developer y Auditor & Mentor con un agente com
 2. Confirmar que `AGENTS.md` está disponible.
 3. Confirmar que el adaptador del agente y sus instrucciones están disponibles.
 4. Mantener el modo de permisos de la herramienta en **Solicitar aprobación**, si existe.
-5. Usar una conversación separada para cada rol cuando se requiera una frontera operativa clara.
+5. Usar tres sesiones independientes, una por rol, sin reutilizar la conversación anterior.
 
 ## Selección del rol
 
@@ -26,11 +26,16 @@ La invocación explícita es obligatoria para cambiar de fase. La aprobación de
 
 ## Persistencia del plan
 
-El flujo normal utiliza una misma conversación. Architect prepara el plan, el usuario lo aprueba y después invoca explícitamente el rol Developer mediante el adaptador. En un proyecto derivado, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el `README.md` de cada carpeta creada, y guardar el plan aprobado utilizando `.agents/templates/plan.md` antes de modificar código. En el repositorio AIDevFrame no debe crear estos artefactos para documentar su propia evolución.
+El flujo utiliza tres sesiones independientes, una por rol. Architect prepara el plan en su sesión y el usuario lo aprueba explícitamente. En un proyecto derivado, Architect persiste la Constitución, la Spec, las clarificaciones y el plan aprobado en `docs/requirements/` y `docs/planning/` (utilizando `.agents/templates/plan.md`) en modo `Completa`, o el brief `docs/planning/brief-<id>.md` en modo `Ligera`, y deja el handoff `docs/handoff/architect-a-developer.md`. Developer crea `docs/` y las subcarpetas necesarias si no existen, añade `docs/README.md` y el `README.md` de cada carpeta creada, y lee el handoff al iniciar su sesión. Después el usuario invoca explícitamente el rol Developer mediante el adaptador. En el repositorio AIDevFrame no debe crear estos artefactos para documentar su propia evolución.
 
 No debe suponerse que una conversación nueva transmite automáticamente el contexto de otra.
 
-## Ciclo normal
+## Modos de ejecución
+
+- **Completa:** artefactos separados (`docs/requirements/` y `docs/planning/`), matriz de trazabilidad para cambios no triviales e informe completo. Aplica a `New Project`, cambios arquitectónicos o de seguridad, y a cualquier incremento en que el riesgo o el usuario lo requieran.
+- **Ligera (SDD resumido):** todo el contexto del incremento se condensa en un único artefacto `docs/planning/brief-<id>.md` (`.agents/templates/brief.md`), con las secciones `Constitución resumida`, `Spec resumida`, `Clarificaciones y supuestos`, `Plan y tareas`, `Validación y trazabilidad` y `Aprobación`. Architect lo crea tras aprobación y deja el handoff referenciando su ruta; Developer actualiza `Validación y trazabilidad` y `Aprobación`; Auditor lee handoff, brief y diff. Aplica a `Bug Fix` acotados e incrementos pequeños sin impacto arquitectónico ni de seguridad; no crea artefactos separados ni filas de matriz salvo decisión explícita. El informe de auditoría sigue persistiéndose por separado en `docs/audits/`.
+
+`New Project` y `Refactoring` son workflows distintos y no se fusionan: el primero crea una base desde cero y el segundo preserva el comportamiento existente.
 
 ## Flujo SDD obligatorio por tarea
 
@@ -45,7 +50,7 @@ Cada tarea sigue estas fases, con aprobación humana en cada gate importante:
 7. **Implementación:** Developer aplica únicamente el alcance aprobado.
 8. **Validación:** Developer comprueba cada criterio de la Spec y entrega evidencias.
 9. **Aceptación funcional:** el usuario decide si el resultado cumple la Spec.
-10. **Auditoría:** Auditor revisa independientemente cambios, pruebas, evidencias y trazabilidad.
+10. **Auditoría:** Auditor revisa independientemente cambios, pruebas, evidencias y trazabilidad del incremento, con revisión `diff-first` y modo `Ligera` o `Completa` según el riesgo.
 11. **Decisión de cambio:** el usuario decide si incorpora el resultado al estado oficial.
 12. **Operación Git:** commit, push, merge u otra operación requiere autorización independiente.
 
@@ -53,9 +58,9 @@ La aceptación funcional, la decisión de cambio y la operación Git son decisio
 
 ### Fase 1 — Constitución, Spec y clarificación
 
-Iniciar una conversación con el rol Architect mediante el adaptador y proporcionar la necesidad concreta.
+Abrir una sesión nueva con el rol Architect mediante el adaptador y proporcionar la necesidad concreta.
 
-Architect debe constituir la tarea, redactar la Spec, resolver o registrar las clarificaciones y entregar un plan. No debe modificar archivos ni ejecutar comandos.
+Architect debe constituir la tarea, redactar la Spec, resolver o registrar las clarificaciones y entregar un plan. Tras aprobación explícita, en modo `Completa` persiste sus documentos en `docs/requirements/` y `docs/planning/`, y en modo `Ligera` crea el único artefacto `docs/planning/brief-<id>.md`; en ambos casos deja el handoff `docs/handoff/architect-a-developer.md` referenciando las rutas. No debe modificar archivos fuera de las carpetas permitidas ni ejecutar comandos.
 
 ### Fase 2 — Aprobación del plan
 
@@ -70,33 +75,17 @@ No iniciar Developer con un plan no aprobado.
 
 ### Fase 3 — Tests-first e implementación
 
-Después de la aprobación, el usuario debe iniciar o cambiar explícitamente a una conversación con el rol Developer mediante el adaptador y proporcionar:
+Después de la aprobación, el usuario debe abrir una sesión nueva con el rol Developer mediante el adaptador y aportar únicamente la información que no esté persistida en `docs/`. Developer lee primero `docs/handoff/architect-a-developer.md` si existe y después el brief (modo `Ligera`) o el plan aprobado y los artefactos (modo `Completa`) desde disco, sin pedir al usuario que los reenvíe. Define primero los tests o verificaciones, ejecuta la línea base cuando aplique, implementa únicamente el incremento aprobado, ejecuta las verificaciones adecuadas y produce su informe; en modo `Ligera` actualiza `Validación y trazabilidad` y `Aprobación` en el brief.
 
-- plan aprobado;
-- alcance de la tarea;
-- criterios de aceptación;
-- restricciones relevantes;
-- información adicional que Architect no haya podido persistir.
-
-Developer debe definir primero los tests o verificaciones, ejecutar la línea base cuando aplique, implementar únicamente el incremento aprobado, ejecutar las verificaciones adecuadas y producir su informe.
-
-Si el plan no se ha persistido, la copia del plan aprobado en el mensaje de Developer constituye el contexto de entrada de esta fase.
+Si Architect no ha persistido el plan o el handoff requerido no está disponible, Developer debe detenerse y pedir al usuario que vuelva a la sesión Architect o que autorice un procedimiento de recuperación aprobado; no debe aceptar como sustituto automático una copia del plan reenviado en el chat.
 
 ### Fase 4 — Validación y aceptación funcional
 
-Developer debe validar cada criterio de la Spec antes de entregar el resultado a Auditor. El usuario debe aceptar funcionalmente el resultado o rechazarlo.
+Developer debe validar cada criterio de la Spec antes de entregar el resultado a Auditor, dejar el handoff `docs/handoff/developer-a-auditor.md` y producir su informe. El usuario debe aceptar funcionalmente el resultado o rechazarlo.
 
 ### Fase 5 — Auditoría
 
-Después del informe de Developer, el usuario debe iniciar o cambiar explícitamente a una conversación con el rol Auditor & Mentor mediante el adaptador y proporcionar:
-
-- requisito original;
-- plan aprobado;
-- informe de Developer;
-- archivos o cambios relevantes;
-- resultados y evidencias de pruebas.
-
-Auditor debe revisar directamente el repositorio y no limitarse al informe de Developer.
+Después del informe de Developer, el usuario debe abrir una sesión nueva con el rol Auditor & Mentor mediante el adaptador y aportar únicamente la información que no esté persistida en `docs/`. Auditor lee primero `docs/handoff/developer-a-auditor.md` si existe y después el brief (modo `Ligera`) o los artefactos aprobados (modo `Completa`) desde disco, aplica revisión `diff-first` y modo `Ligera` o `Completa` según el riesgo del incremento, y no se limita al informe de Developer. Tras la aprobación del usuario, persiste su informe en `docs/audits/`, muestra en el chat solo resumen breve, estado y enlace, y solicita el borrado de `docs/handoff/*`.
 
 ### Fase 6 — Decisión de cambio y resolución
 
@@ -104,19 +93,19 @@ Auditor debe revisar directamente el repositorio y no limitarse al informe de De
 - La aceptación funcional no autoriza automáticamente un commit, push, merge u otra operación Git.
 - Si hay observaciones bajas o informativas, pueden registrarse como trabajo pendiente.
 - Si hay incidencias medias, altas o críticas, Developer debe corregir según la decisión del usuario.
-- Para corregirlas, el usuario debe volver a invocar explícitamente el rol Developer mediante el adaptador.
-- Tras una corrección relevante, Auditor debe repetir la revisión.
+- Para corregirlas, el usuario debe volver a invocar explícitamente el rol Developer en una sesión nueva mediante el adaptador.
+- Tras una corrección relevante, Auditor debe repetir la revisión en una sesión nueva.
 
 ## Artefactos recomendados
 
-En proyectos derivados, crear mediante Developer únicamente las ubicaciones necesarias. `docs/README.md` y cada README de subcarpeta deben basarse en `.agents/templates/documentation-directory-readme.md` y adaptarse a su contenido real.
+En proyectos derivados, crear mediante Developer únicamente las ubicaciones necesarias; cada rol persiste solo en las carpetas permitidas por `AGENTS.md`. `docs/README.md` y cada README de subcarpeta deben basarse en `.agents/templates/documentation-directory-readme.md` y adaptarse a su contenido real; en modo `Ligera`, el brief se basa en `.agents/templates/brief.md`.
 
 Las ubicaciones disponibles son:
 
 - `docs/requirements/` — requisitos y criterios de aceptación.
-- `docs/planning/` — planes aprobados.
-- `docs/architecture/` — arquitectura y ADR.
+- `docs/planning/` — planes aprobados y briefs del modo `Ligera` (`brief-<id>.md`).
 - `docs/implementation/` — informes de Developer.
+- `docs/handoff/` — resúmenes temporales entre roles (se borran al finalizar el workflow).
 - `docs/audits/` — auditorías.
 - `docs/decisions/` — decisiones de cambio y ADR cuando corresponda.
 - `docs/learning/` — lecciones y conceptos relevantes.

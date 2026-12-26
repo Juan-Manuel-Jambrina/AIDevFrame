@@ -71,7 +71,7 @@ Para cambios no triviales, mantener la relación:
 Requisito → Plan → Tarea → Cambio → Prueba → Evidencia → Auditoría
 ```
 
-En proyectos derivados, actualizar `docs/traceability/matrix.md` y conservar los documentos correspondientes en `docs/`. Al crear `docs/`, Developer debe añadir `docs/README.md`; al crear una subcarpeta, debe añadir un `README.md` que explique su propósito y contenido esperado. Las evoluciones internas de AIDevFrame no se registran como filas de proyecto en esa matriz, salvo decisión explícita.
+En proyectos derivados en modo `Completa`, actualizar `docs/traceability/matrix.md` y conservar los documentos correspondientes en `docs/`; en modo `Ligera`, la sección `Validación y trazabilidad` de `docs/planning/brief-<id>.md` sustituye la fila de la matriz salvo decisión explícita. Al crear `docs/`, Developer debe añadir `docs/README.md`; al crear una subcarpeta, debe añadir un `README.md` que explique su propósito y contenido esperado. Las evoluciones internas de AIDevFrame no se registran como filas de proyecto en esa matriz, salvo decisión explícita.
 
 ## Seguridad
 

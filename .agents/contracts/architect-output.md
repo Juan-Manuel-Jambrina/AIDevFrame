@@ -3,6 +3,7 @@
 ## Estado
 
 - Estado: `DRAFT` o `PENDING_APPROVAL`.
+- Modo de análisis: `Ligera` / `Completa`.
 - Tipo: `New Project`, `New Feature`, `Bug Fix` o `Refactoring`.
 - Objetivo:
 
@@ -46,6 +47,8 @@
 
 ## Propuesta
 
+En modo `Ligera`, estos campos se omiten salvo que aporten valor o el usuario los solicite; marcar `N/A` justificado.
+
 - Alternativas:
 - Solución recomendada:
 - Justificación:
@@ -63,5 +66,18 @@
 ## Preguntas pendientes
 
 -
+
+## Respuesta en chat
+
+- Resumen breve:
+- Estado:
+- Ubicaciones persistidas y enlaces:
+- Preguntas pendientes bloqueantes:
+
+## Handoff
+
+- Ubicación del handoff para Developer: `docs/handoff/architect-a-developer.md`
+- Ubicaciones persistidas en `docs/` (modo `Completa`): `docs/requirements/`, `docs/planning/`
+- Ubicación del brief resumido (modo `Ligera`): `docs/planning/brief-<id>.md` (`.agents/templates/brief.md`)
 
 El plan no autoriza cambios. Requiere aprobación explícita del usuario.

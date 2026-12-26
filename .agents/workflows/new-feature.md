@@ -33,28 +33,29 @@ Invocar el rol Architect mediante el adaptador y solicitar:
 8. Pruebas necesarias.
 9. Criterios de aceptación.
 
-Architect no implementa ni persiste cambios.
+Architect no implementa cambios; tras aprobación explícita persiste el brief en modo `Ligera` o la documentación de su fase en `docs/requirements/` y `docs/planning/` en modo `Completa`, y deja el handoff `docs/handoff/architect-a-developer.md`.
 
 ## Fase 2 — Aprobación y persistencia
 
 El usuario revisa el plan y lo aprueba, modifica o rechaza.
 
-El flujo normal utiliza la misma conversación. Después de la aprobación, Developer debe crear `docs/` y `docs/planning/` si no existen, añadir `docs/README.md` y el README descriptivo de `docs/planning/`, y persistir el plan utilizando `.agents/templates/plan.md` antes de implementar. No iniciar Developer con un plan ambiguo o no aprobado.
+El flujo utiliza tres sesiones independientes, una por rol. Por defecto usa modo `Completa`; admite `Ligera` (brief `docs/planning/brief-<id>.md`) solo para incrementos pequeños sin impacto arquitectónico ni de seguridad. Tras la aprobación explícita, Architect persiste el brief en modo `Ligera` o el plan en `docs/planning/` utilizando `.agents/templates/plan.md` en modo `Completa`, y deja el handoff `docs/handoff/architect-a-developer.md`. Developer crea `docs/` y las subcarpetas necesarias si no existen, añade sus `README.md` y lee el handoff al iniciar su sesión. No iniciar Developer con un plan ambiguo o no aprobado.
 
 ## Fase 3 — Implementación con Developer
 
-Invocar el rol Developer mediante el adaptador y proporcionar el plan aprobado.
+Invocar el rol Developer en una sesión nueva mediante el adaptador y aportar únicamente la información que no esté persistida en `docs/`; Developer lee primero el handoff y después el brief (modo `Ligera`) o el plan aprobado (modo `Completa`) desde disco.
 
 Developer debe:
 
 1. Confirmar objetivo, alcance y criterios de aceptación.
 2. Inspeccionar el código relevante.
-3. Persistir el plan aprobado si el usuario solicita trazabilidad documental.
+3. Confirmar que el brief (modo `Ligera`) o el plan aprobado (modo `Completa`) y el handoff están disponibles desde disco.
 4. Implementar únicamente el incremento aprobado.
 5. Añadir o actualizar pruebas apropiadas.
 6. Ejecutar las comprobaciones disponibles.
 7. Revisar diferencias y archivos afectados.
-8. Entregar el informe de implementación.
+8. Dejar el handoff `docs/handoff/developer-a-auditor.md`.
+9. Entregar el informe de implementación.
 
 Debe detenerse ante cambios arquitectónicos, dependencias nuevas o ampliaciones de alcance no aprobadas.
 
@@ -64,7 +65,7 @@ Developer debe validar cada criterio de la Spec y entregar sus evidencias. El us
 
 ## Fase 5 — Auditoría
 
-Invocar el rol Auditor & Mentor mediante el adaptador y proporcionar el requisito, el plan, los cambios y las evidencias.
+Abrir una sesión nueva e invocar el rol Auditor & Mentor mediante el adaptador, aportando únicamente la información que no esté persistida en `docs/`. Auditor lee primero `docs/handoff/developer-a-auditor.md` si existe y después el brief (modo `Ligera`) o los artefactos aprobados (modo `Completa`) desde disco, aplica revisión `diff-first` y modo `Ligera` o `Completa` según el riesgo, persiste su informe en `docs/audits/` tras aprobación del usuario, muestra en el chat solo resumen breve, estado y enlace, y solicita el borrado de `docs/handoff/*`.
 
 Auditor debe comprobar directamente:
 
